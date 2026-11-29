@@ -19,6 +19,7 @@ export async function SiteHeader({ current = "" }) {
       </Link>
       <nav aria-label="Main navigation">
         {sections.filter(({ slug }) => ready.has(slug)).map(({ slug, title }) => <Link key={slug} href={`/${slug}`} aria-current={current === slug ? "page" : undefined}>{title}</Link>)}
+        <Link href="/my-games" aria-current={current === "my-games" ? "page" : undefined}>My games</Link>
         <Link href="/my-work" aria-current={current === "my-work" ? "page" : undefined}>My work</Link>
       </nav>
     </header>

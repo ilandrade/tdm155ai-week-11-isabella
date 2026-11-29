@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "../components/Chrome.jsx";
 import { MY_GAMES } from "./games.js";
 import "../games/games.css";
+import "./my-games.css";
 
 export const metadata = { title: "My games" };
 
@@ -14,12 +15,20 @@ export default function MyGames() {
         <header className="game-heading">
           <p className="eyebrow">Games · my own set</p>
           <h1>My games</h1>
-          <p className="lede">The mechanics I build this week, each with a page to play it from.</p>
+          <p className="lede">Two games I built this week: one to play on your own, and one for a group with a single phone.</p>
         </header>
         {MY_GAMES.length ? (
-          <ul className="game-notes">
+          <ul className="my-game-list">
             {MY_GAMES.map((g) => (
-              <li key={g.slug}><Link href={`/my-games/${g.slug}`}>{g.title}</Link>: {g.detail}</li>
+              <li key={g.slug}>
+                <p className="eyebrow">{g.kind}</p>
+                <h2><Link href={`/my-games/${g.slug}`}>{g.title}</Link></h2>
+                <p>{g.title} is {g.detail}</p>
+                <p className="my-game-credits">Built from: {g.inspiredBy.map((c, i) => (
+                  <span key={c.href + c.title}>{i ? ", " : ""}<Link href={c.href}>{c.title}</Link></span>
+                ))}</p>
+                <Link className="game-button" href={`/my-games/${g.slug}`}>Play {g.title}</Link>
+              </li>
             ))}
           </ul>
         ) : (
