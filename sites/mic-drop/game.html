@@ -25,7 +25,7 @@
   html, body { height: 100%; background: var(--midnight); color: var(--champagne); }
   body { font-family: var(--body); font-size: 16px; line-height: 1.5;
     background: radial-gradient(120% 60% at 50% -10%, #1c2766 0, transparent 60%), radial-gradient(80% 40% at 50% 110%, #1a1440 0, transparent 70%), var(--midnight); }
-  .app { position: relative; min-height: 100%; max-width: 520px; margin: 0 auto; padding-block: 18px 34px; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; }
+  .app { position: relative; z-index: 1; min-height: 100%; max-width: 520px; margin: 0 auto; padding-block: 18px 34px; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; }
   header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
   .logo { margin: 0; font-family: var(--display); font-style: italic; font-weight: 700; font-size: 26px; letter-spacing: .01em; color: var(--gold-hi); }
   .label { font-size: 11px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
@@ -45,7 +45,7 @@
   .name-row input::placeholder { color: rgba(152, 160, 200, .55); }
   .name-row input:focus { outline: none; border-bottom-color: var(--gold); }
   .remove { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--mist); font-size: 18px; line-height: 1; cursor: pointer; }
-  .btn { position: relative; padding: 16px 26px; border: 0; border-radius: 999px; cursor: pointer; font: 600 15px var(--body); letter-spacing: .2em; text-transform: uppercase; color: #1d1405;
+  .btn { position: relative; overflow: hidden; padding: 16px 26px; border: 0; border-radius: 999px; cursor: pointer; font: 600 15px var(--body); letter-spacing: .2em; text-transform: uppercase; color: #1d1405;
     background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 45%, var(--gold-lo) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 8px 24px rgba(217, 180, 90, .18); }
   .btn:active { filter: brightness(.92); }
   .btn.text { padding: 10px 14px; background: none; box-shadow: none; color: var(--gold); letter-spacing: .16em; font-size: 12px; }
@@ -83,12 +83,45 @@
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   .verdict { margin: 0; font-size: 19px; }
   .verdict b { font-family: var(--display); font-style: italic; font-size: 24px; font-weight: 700; color: var(--champagne); }
-  #sequins { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #sequins { position: fixed; inset: 0; z-index: 25; width: 100%; height: 100%; pointer-events: none; }
   .mute { align-self: center; padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--mist); font: 500 12px var(--body); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
   footer { color: var(--mist); font-size: 12px; text-align: center; opacity: .8; }
-  @media (prefers-reduced-motion: reduce) { .drop-line { animation: none; } .idea span { transition: none; } }
+  /* the stage behind everything: sweeping beams and mirror-ball flecks */
+  #stagebg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  /* screens stagger in */
+  .enter > * { animation: up .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 75ms); }
+  @keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  /* a new card is dealt; the next dancer's name comes into focus */
+  .deal { animation: deal .5s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes deal { from { opacity: 0; transform: perspective(800px) rotateY(-75deg) translateX(-24px); } to { opacity: 1; transform: none; } }
+  .dancer.swap { animation: swap .45s ease-out both; }
+  @keyframes swap { from { opacity: 0; letter-spacing: .18em; filter: blur(8px); } to { opacity: 1; letter-spacing: normal; filter: none; } }
+  .board .pips i.lost { animation: lost 1s ease-in .45s both; }
+  @keyframes lost { 0% { background: var(--gold); transform: rotate(45deg) scale(1); } 35% { background: var(--rose); border-color: var(--rose); transform: rotate(45deg) scale(2); } 100% { background: transparent; transform: rotate(45deg) scale(1); } }
+  /* gold buttons shimmer */
+  .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); transform: translateX(-130%); animation: shine 3.4s ease-in-out infinite; pointer-events: none; }
+  .btn.text::after, .btn:disabled::after { display: none; }
+  @keyframes shine { 0%, 62% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+  /* the curtain that opens the show */
+  .curtain { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
+  .curtain .half { position: absolute; top: 0; bottom: 0; width: 51%; background: repeating-linear-gradient(90deg, #0b1140 0 16px, #1b2670 16px 28px, #0f1650 28px 42px); box-shadow: inset 0 -16px 0 var(--gold-lo), inset 0 -19px 0 var(--gold); transition: transform 1.1s cubic-bezier(.7, 0, .2, 1); }
+  .curtain .l { left: 0; border-right: 2px solid var(--gold-lo); } .curtain .r { right: 0; border-left: 2px solid var(--gold-lo); }
+  .curtain.open .l { transform: translateX(-104%); } .curtain.open .r { transform: translateX(104%); }
+  .curtain .msg { position: relative; display: grid; gap: 8px; text-align: center; transition: opacity .35s ease, transform .6s ease; animation: up .6s ease-out both; }
+  .curtain.open .msg { opacity: 0; transform: scale(1.15); }
+  .curtain .msg strong { font-family: var(--display); font-style: italic; font-weight: 700; font-size: clamp(52px, 15vw, 84px); line-height: 1; color: var(--gold-hi); text-shadow: 0 0 34px rgba(245, 226, 166, .35); }
+  /* the 5, 6, 7, 8 count-in */
+  .countin { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; pointer-events: none; background: radial-gradient(circle at 50% 45%, rgba(28, 39, 102, .55), rgba(7, 11, 36, .8)); }
+  .countin b { font-family: var(--display); font-style: italic; font-weight: 700; font-size: clamp(130px, 42vw, 230px); line-height: 1; color: var(--gold-hi); text-shadow: 0 0 44px rgba(245, 226, 166, .45); animation: count .45s cubic-bezier(.2, 1.5, .4, 1) both; }
+  .countin b.go { color: var(--rose); text-shadow: 0 0 44px rgba(224, 87, 127, .5); }
+  @keyframes count { from { opacity: 0; transform: scale(2.4) rotate(-6deg); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .drop-line, .enter > *, .deal, .dancer.swap, .board .pips i.lost, .btn::after, .curtain .msg, .countin b { animation: none !important; }
+    .idea span, .curtain .half { transition: none; }
+  }
 </style>
 
+<canvas id="stagebg" aria-hidden="true"></canvas>
 <div class="app" id="app">
   <header>
     <h1 class="logo">Mic Drop</h1>
@@ -301,7 +334,7 @@
   const nextAlive = (from) => { for (let s = 1; s <= players.length; s++) { const i = (from + s) % players.length; if (players[i].lives > 0) return i; } return from; };
   const board = () => '<ul class="board">' + players.map((p, i) =>
     `<li class="${p.lives === 0 ? "out" : ""} ${i === holder && phase !== "winner" ? "has" : ""}"><span class="who">${esc(p.name)}</span>
-      <span class="pips" aria-label="${p.lives} of ${RULES.lives} stars">${Array.from({ length: RULES.lives }, (_, k) => `<i class="${k < p.lives ? "on" : ""}"></i>`).join("")}</span></li>`).join("") + "</ul>";
+      <span class="pips" aria-label="${p.lives} of ${RULES.lives} stars">${Array.from({ length: RULES.lives }, (_, k) => `<i class="${k < p.lives ? "on" : ""}${phase === "drop" && i === holder && k === p.lives ? " lost" : ""}"></i>`).join("")}</span></li>`).join("") + "</ul>";
   const ball = '<div class="ball-wrap" aria-hidden="true"><canvas id="ball"></canvas></div>';
 
   function rotateIdeas(list) {
@@ -314,7 +347,7 @@
     }, 2600);
   }
 
-  function render() {
+  function render(mode = "enter") {
     const s = $("screen");
     clearInterval(ideaTimer);
     $("roundTag").textContent = phase === "setup" ? "3–12 players · one phone" : phase === "winner" ? "The final" : "Round " + round;
@@ -342,8 +375,8 @@
       s.className = "screen center";
       const k = KINDS[prompt.kind], left = players[holder].skips;
       const body = prompt.kind === "song" ? `${esc(prompt.text)}<small>${esc(prompt.by)}</small>` : esc(prompt.text);
-      s.innerHTML = `${ball}<div class="now"><span class="label">Now holding the mic</span><p class="dancer">${esc(players[holder].name)}</p></div>
-        <div class="card ${k.secret ? "secret" : ""}"><p class="kind label">${k.label}</p><p class="prompt">${body}</p><p class="how">${k.how}</p>
+      s.innerHTML = `${ball}<div class="now"><span class="label">Now holding the mic</span><p class="dancer${mode === "pass" ? " swap" : ""}">${esc(players[holder].name)}</p></div>
+        <div class="card ${k.secret ? "secret" : ""}${mode === "pass" ? " deal" : ""}"><p class="kind label">${k.label}</p><p class="prompt">${body}</p><p class="how">${k.how}</p>
           ${prompt.ideas ? `<p class="idea">Need an idea?<br><span id="ideaText"></span></p>` : ""}</div>
         <button type="button" class="btn pass" id="pass">Pass the mic</button>
         <button type="button" class="btn text" id="skip" ${left <= 0 ? "disabled" : ""}>Skip this card · ${left} left</button>
@@ -366,7 +399,69 @@
       $("again").onclick = () => { names = players.map((p) => p.name); phase = "setup"; render(); };
     }
     startBall();
+    s.classList.remove("enter");
+    if (mode === "enter" && !reduce) { [...s.children].forEach((el, i) => el.style.setProperty("--i", i)); void s.offsetWidth; s.classList.add("enter"); }
   }
+
+  // ---------------------------------------------------------------- show moments: fanfare, curtain, count-in
+  function tone(freq, at, len, type = "triangle", vol = .14) {
+    if (muted) return;
+    try { const c = ac(), o = c.createOscillator(), g = c.createGain(), t = c.currentTime + at; o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+      o.connect(g).connect(c.destination); o.start(t); o.stop(t + len + .02); } catch (e) {}
+  }
+  function fanfare() { [[523.25, 0], [659.25, .14], [783.99, .28], [1046.5, .42]].forEach(([f, at]) => tone(f, at, at === .42 ? .9 : .22)); tone(261.63, .42, .9, "sawtooth", .05); }
+  function curtain(then) {
+    if (reduce) return then();
+    const el = document.createElement("div"); el.className = "curtain";
+    el.innerHTML = '<div class="half l"></div><div class="half r"></div><div class="msg"><span class="label">Live from the ballroom</span><strong>Mic Drop</strong></div>';
+    document.body.appendChild(el); fanfare(); then();
+    setTimeout(() => el.classList.add("open"), 1100);
+    setTimeout(() => el.remove(), 2400);
+  }
+  function countIn(then) {
+    ballFast = true;
+    if (reduce) return then();
+    const el = document.createElement("div"); el.className = "countin"; document.body.appendChild(el);
+    const beatMs = 60000 / Math.min(RULES.bpm.max, RULES.bpm.start + RULES.bpm.step * (round - 1));
+    ["5", "6", "7", "8!"].forEach((n, i) => setTimeout(() => {
+      el.innerHTML = `<b class="${i === 3 ? "go" : ""}">${n}</b>`; tone(i === 3 ? 1568 : 1046.5, 0, .08, "square", .08);
+    }, i * beatMs));
+    setTimeout(() => { el.remove(); then(); }, 4 * beatMs);
+  }
+
+  // ---------------------------------------------------------------- the stage behind everything
+  const bg = $("stagebg"), bgc = bg.getContext("2d");
+  const flecks = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), d: .3 + Math.random() * .7, r: .8 + Math.random() * 2.2, tw: Math.random() * 6.28 }));
+  let bgLast = performance.now(), bgDrift = 0;
+  function stage(now) {
+    const dt = Math.min(.05, (now - bgLast) / 1000); bgLast = now;
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+    if (bg.width !== Math.round(W * dpr) || bg.height !== Math.round(H * dpr)) { bg.width = Math.round(W * dpr); bg.height = Math.round(H * dpr); }
+    bgc.setTransform(dpr, 0, 0, dpr, 0, 0); bgc.clearRect(0, 0, W, H);
+    const hot = ballFast ? 1 : .55, t = now / 1000;
+    bgDrift += dt * (ballFast ? .06 : .02);
+    // two spotlight beams swinging from the top corners
+    for (const side of [-1, 1]) {
+      const ox = W / 2 + side * W * .55, oy = -30, len = H * 1.4;
+      const ang = Math.PI / 2 - side * (.42 + .22 * Math.sin(t * (ballFast ? 1.4 : .6) + (side > 0 ? 0 : 2)));
+      const spread = .12, ex = Math.cos(ang), ey = Math.sin(ang);
+      const g = bgc.createLinearGradient(ox, oy, ox + ex * len, oy + ey * len);
+      g.addColorStop(0, `rgba(245,226,166,${.16 * hot})`); g.addColorStop(1, "rgba(245,226,166,0)");
+      bgc.fillStyle = g; bgc.beginPath(); bgc.moveTo(ox, oy);
+      bgc.lineTo(ox + Math.cos(ang - spread) * len, oy + Math.sin(ang - spread) * len);
+      bgc.lineTo(ox + Math.cos(ang + spread) * len, oy + Math.sin(ang + spread) * len); bgc.closePath(); bgc.fill();
+    }
+    // mirror-ball flecks sweeping across the walls
+    for (const f of flecks) {
+      const x = (((f.x + bgDrift * f.d) % 1) + 1) % 1 * (W + 40) - 20, y = f.y * H;
+      const a = (.25 + .75 * Math.abs(Math.sin(t * 2 * f.d + f.tw))) * hot;
+      bgc.fillStyle = `rgba(245,226,166,${a * .7})`; bgc.beginPath(); bgc.arc(x, y, f.r, 0, 6.283); bgc.fill();
+      if (f.r > 2.6) { bgc.fillStyle = `rgba(245,226,166,${a * .07})`; bgc.beginPath(); bgc.arc(x, y, f.r * 4, 0, 6.283); bgc.fill(); }
+    }
+    if (!reduce) requestAnimationFrame(stage);
+  }
+  requestAnimationFrame(stage);
 
   function startGame() {
     const clean = names.map((n) => n.trim()).filter(Boolean);
@@ -374,17 +469,21 @@
     if (new Set(clean.map((n) => n.toLowerCase())).size !== clean.length) { error = "Two dancers have the same name. Add an initial to one."; return render(); }
     error = ""; deck = makeDeck();
     players = clean.map((name) => ({ name, lives: RULES.lives, skips: RULES.skips, passes: 0 }));
-    holder = Math.floor(Math.random() * players.length); round = 1; phase = "ready"; render();
+    holder = Math.floor(Math.random() * players.length); round = 1; phase = "ready";
+    curtain(() => render());
     try { navigator.wakeLock?.request("screen").catch(() => {}); } catch (e) {}
   }
   function goLive() {
-    passes = 0; loser = null; prompt = draw(); phase = "live";
-    startBand(round);
-    clearTimeout(cutTimer); cutTimer = setTimeout(drop, songLength(round) * 1000);
-    render();
+    const go = $("go"); if (go) go.disabled = true;
+    countIn(() => {
+      passes = 0; loser = null; prompt = draw(); phase = "live";
+      startBand(round);
+      clearTimeout(cutTimer); cutTimer = setTimeout(drop, songLength(round) * 1000);
+      render();
+    });
   }
-  function pass() { players[holder].passes++; holder = nextAlive(holder); passes++; prompt = draw(); render(); }
-  function skip() { if (players[holder].skips <= 0) return; players[holder].skips--; prompt = draw(); render(); }
+  function pass() { players[holder].passes++; holder = nextAlive(holder); passes++; prompt = draw(); render("pass"); }
+  function skip() { if (players[holder].skips <= 0) return; players[holder].skips--; prompt = draw(); render("pass"); }
   function drop() {
     if (phase !== "live") return;
     stopBand(true);
@@ -393,7 +492,7 @@
     phase = "drop"; render(); sequins();
   }
   function nextRound() {
-    if (players.filter((p) => p.lives > 0).length <= 1) { phase = "winner"; render(); sequins(); return; }
+    if (players.filter((p) => p.lives > 0).length <= 1) { phase = "winner"; render(); fanfare(); [0, 900, 1800].forEach((ms) => setTimeout(sequins, ms)); return; }
     holder = nextAlive(holder); round++; phase = "ready"; render();
   }
 
