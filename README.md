@@ -12,7 +12,7 @@ My own work for TDM 155AI week 11 (games, class of 2026-11-18), built on the cla
 
 ## Process site and GitHub Pages
 
-**[https://ilandrade.github.io/tdm155ai-week-11-isabella/](https://ilandrade.github.io/tdm155ai-week-11-isabella/)** explains how the two games went from the class mechanics breakdown to finished sites, how they're built, and how I use the class NFC card (it links to my portfolio) to share my work at meetings. It's `docs/index.html`, with screenshots in `docs/img/`. GitHub Pages serves the `docs/` folder on `main`.
+**[https://ilandrade.github.io/tdm155ai-week-11-isabella/](https://ilandrade.github.io/tdm155ai-week-11-isabella/)** explains how the two games went from the class mechanics breakdown to finished sites, how they're built, and how I use the class NFC card to share my work at meetings. It's `docs/index.html`, with screenshots in `docs/img/`. GitHub Pages serves the `docs/` folder on `main`.
 
 ## My games
 
