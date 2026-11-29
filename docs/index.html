@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Games, Start to Finish</title>
+<meta name="description" content="Isabella Andrade, TDM 155AI week 11: how Crimson Dash and Mic Drop went from a mechanics breakdown to two playable sites, and how a class NFC card shares the work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e7; --paper-2:#efe7d8; --ink:#1d1a17; --muted:#625a50; --line:#d9cfbd;
+  --crimson:#a51c30; --gold:#b8892b; --navy:#16213e; --card:#fbf8f2;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#15130f; --paper-2:#1d1a15; --ink:#efe8db; --muted:#a89d8c; --line:#3a342b;
+    --crimson:#e0566a; --gold:#d9ab4f; --navy:#0d1428; --card:#1b1813; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#15130f; --paper-2:#1d1a15; --ink:#efe8db; --muted:#a89d8c; --line:#3a342b;
+  --crimson:#e0566a; --gold:#d9ab4f; --navy:#0d1428; --card:#1b1813; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans)}
+a{color:var(--crimson);text-underline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+@media (min-width:720px){.wrap{padding:0 32px}}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5vw,48px);margin:10px 0 18px}
+h3{font-size:28px}
+p{margin:0 0 14px}
+.lede{font-size:19px;color:var(--muted);max-width:640px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+
+/* header */
+header{padding:56px 0 48px}
+header h1{font-size:clamp(48px,9vw,96px);margin:16px 0 18px}
+header h1 em{color:var(--crimson)}
+.byline{font:400 14px/1.5 var(--mono);color:var(--muted);margin-top:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* games */
+.games{display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:800px){.games{grid-template-columns:1fr 1fr}}
+.game{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.game .shot{aspect-ratio:16/10;overflow:hidden;background:var(--paper-2)}
+.game .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.game.md .shot{background:var(--navy)}
+.game.md .shot img{object-fit:contain}
+.game .body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.game .tag{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
+.game h3{font-size:36px}
+.game p{color:var(--muted);margin:0}
+.game .btns{margin-top:auto;padding-top:14px}
+
+/* timeline */
+.timeline{list-style:none;margin:28px 0 0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 34px 36px}
+.timeline li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--crimson)}
+.timeline li.big::before{background:var(--crimson)}
+.timeline .when{font:500 13px/1.4 var(--mono);color:var(--crimson)}
+.timeline h3{font-size:26px;margin:4px 0 8px}
+.timeline p{color:var(--muted);max-width:680px}
+.timeline .why{font-style:italic;font-family:var(--serif);font-size:20px;color:var(--ink)}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:6px 0 4px;margin-top:10px;scroll-snap-type:x mandatory}
+.strip figure{margin:0;flex:0 0 auto;scroll-snap-align:start}
+.strip img{height:220px;width:auto;border-radius:10px;border:1px solid var(--line)}
+.strip figcaption{font:400 12px/1.4 var(--mono);color:var(--muted);margin-top:6px;max-width:220px}
+
+/* build */
+.cols{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:760px){.cols{grid-template-columns:repeat(3,1fr)}}
+.box{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card)}
+.box h3{font-size:24px;margin-bottom:8px}
+.box p,.box li{color:var(--muted);font-size:15.5px}
+.box ul{margin:0;padding-left:18px}
+.loop{display:grid;gap:10px;grid-template-columns:1fr;margin:26px 0 8px;counter-reset:s}
+@media (min-width:760px){.loop{grid-template-columns:repeat(4,1fr)}}
+.loop div{counter-increment:s;padding:16px;border-radius:12px;background:var(--paper-2)}
+.loop div::before{content:"0" counter(s);display:block;font:500 12px/1 var(--mono);color:var(--crimson);margin-bottom:8px}
+.loop b{display:block;font-weight:600}
+.loop span{color:var(--muted);font-size:15px}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font:400 13px/1 var(--mono);padding:8px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--card)}
+.chip i{font-style:normal;color:var(--crimson)}
+
+/* nfc */
+.nfc{display:grid;gap:32px;grid-template-columns:1fr;align-items:center}
+@media (min-width:860px){.nfc{grid-template-columns:1.05fr 1fr}}
+.diagram{width:100%;height:auto}
+.diagram .stroke{stroke:var(--ink)}
+.diagram .fillp{fill:var(--card)}
+.diagram .fillc{fill:var(--crimson)}
+.diagram .t{fill:var(--ink);font:500 13px var(--mono)}
+.diagram .tm{fill:var(--muted);font:400 12px var(--mono)}
+.diagram .tc{fill:var(--paper);font:600 13px var(--mono)}
+.terms{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0;font-size:15.5px}
+.terms dt{font:500 13px/1.6 var(--mono);color:var(--crimson)}
+.terms dd{margin:0;color:var(--muted)}
+.quote{border-left:3px solid var(--gold);padding:4px 0 4px 16px;font-family:var(--serif);font-size:22px;line-height:1.3;margin:20px 0}
+
+footer{padding:40px 0 56px;border-top:1px solid var(--line);font:400 14px/1.7 var(--mono);color:var(--muted)}
+footer a{color:inherit}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="eyebrow">TDM 155AI · Week 11 · Games</div>
+  <h1>Two games, <em>start&nbsp;to&nbsp;finish</em></h1>
+  <p class="lede">After the week 11 class on game mechanics, I made two games: one you play alone and one you play with a group. This page shows how they got from a mechanics breakdown to two sites anyone can open. It ends with how I use the class NFC card to share my work in person.</p>
+  <div class="btns">
+    <a class="btn solid" href="./crimson-dash/">Play Crimson Dash</a>
+    <a class="btn solid" href="./mic-drop/">Play Mic Drop</a>
+    <a class="btn" href="#nfc">The NFC card</a>
+  </div>
+  <div class="byline">Isabella Andrade · November 2026 · <a href="https://github.com/ilandrade/tdm155ai-week-11-isabella">source on GitHub</a></div>
+</header>
+
+<section class="wrap" id="games">
+  <div class="eyebrow">The two games</div>
+  <h2>What I ended up with</h2>
+  <div class="games">
+    <article class="game">
+      <div class="shot"><img src="img/v4-crimson-page.jpg" width="1200" height="950" alt="Crimson Dash: a three-lane track in crimson and cream, with a route sidebar listing Harvard Yard, Harvard Square, the Charles, Comm Ave and Boston Common"></div>
+      <div class="body">
+        <div class="tag">Solo · runner</div>
+        <h3>Crimson Dash</h3>
+        <p>You're late for your 9am. Run from Harvard Yard through the Square, over the Charles, down Comm Ave and on to Boston Common and the Freedom Trail. Jump tour groups, slide under scooters, switch lanes around buses, and grab coffee on the way. Missions raise your multiplier.</p>
+        <div class="btns"><a class="btn solid" href="./crimson-dash/">Play</a></div>
+      </div>
+    </article>
+    <article class="game md">
+      <div class="shot"><img src="img/v3-mic-drop-ballroom.jpg" width="416" height="900" alt="Mic Drop: a navy and gold ballroom card with a mirror ball and a real-song prompt"></div>
+      <div class="body">
+        <div class="tag">Group · 3–12 players · one phone</div>
+        <h3>Mic Drop</h3>
+        <p>The phone is the mic. Do the prompt on the card (hum a real song, name three, act it out, rhyme), then pass it left. When the music cuts, whoever is holding the mic loses a star. Songs get shorter and faster every round. The last player standing takes the mirror ball.</p>
+        <div class="btns"><a class="btn solid" href="./mic-drop/">Play</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" id="process">
+  <div class="eyebrow">Since class</div>
+  <h2>How they got here</h2>
+  <p class="lede">Neither game looks like its first draft. Most of the work was playing a version, saying what felt wrong, and changing it.</p>
+
+  <ol class="timeline">
+    <li>
+      <div class="when">Nov 18 · class</div>
+      <h3>Copy the class app and take games apart</h3>
+      <p>I started from my own copy of the week 11 class app, with its deck of game-mechanic cards. My first piece of work was a mechanics breakdown of games I already play (Subway Surfers, Mario Kart, Uno, Just Dance). For each one I wrote down its core loop, what creates pressure, and what keeps you coming back.</p>
+    </li>
+    <li>
+      <div class="when">Nov 28 · first drafts</div>
+      <h3>Lane Dash and Hot Potato Hum</h3>
+      <p>I built one solo game and one group game as pages inside the class app. Lane Dash was a plain three-lane runner based on the Subway Surfers loop. Hot Potato Hum was a pass-the-phone game: hum a song and don't get caught holding it.</p>
+      <div class="strip">
+        <figure><img src="img/v1-lane-dash.jpg" width="383" height="640" alt="Lane Dash first draft: a plain three-lane runner"><figcaption>Lane Dash, inside the class app</figcaption></figure>
+        <figure><img src="img/v1-hot-potato.jpg" width="594" height="640" alt="Hot Potato Hum first draft"><figcaption>Hot Potato Hum</figcaption></figure>
+      </div>
+    </li>
+    <li class="big">
+      <div class="when">Nov 28 · rethink</div>
+      <h3>Make them real sites, with a place and a feeling</h3>
+      <p class="why">The runner needed somewhere to run, and I didn't like the potato theme.</p>
+      <p>I moved both games out of the class app so each one opens on its own from a link. The runner became Crimson Dash: a run from Harvard to Boston, where the obstacles change with each part of the route. The potato became a microphone, and the game became Mic Drop.</p>
+      <div class="strip">
+        <figure><img src="img/v2-mic-drop-neon.jpg" width="273" height="640" alt="First Mic Drop in a neon style"><figcaption>Mic Drop v1: the neon look I said looked like AI slop</figcaption></figure>
+      </div>
+    </li>
+    <li class="big">
+      <div class="when">Nov 28 · redesign</div>
+      <h3>Mic Drop goes ballroom</h3>
+      <p class="why">I wanted it to feel like Dancing with the Stars, not a template.</p>
+      <p>The neon look was replaced with midnight navy and gold, a Bodoni-style serif, a mirror ball, and a judges' paddle board for the standings. The prompt cards now use real songs (52 of them), and the open-ended prompts show rotating example songs so nobody freezes up.</p>
+      <div class="strip">
+        <figure><img src="img/v3-mic-drop-ballroom.jpg" width="416" height="900" alt="Mic Drop ballroom version showing a real-song prompt card"><figcaption>A real-song card</figcaption></figure>
+        <figure><img src="img/v3-mic-drop-drop.jpg" width="416" height="900" alt="Mic Drop screen when the music cuts"><figcaption>The drop</figcaption></figure>
+        <figure><img src="img/v4-mic-drop-curtain.jpg" width="416" height="900" alt="Mic Drop curtain opening"><figcaption>The curtain opening</figcaption></figure>
+      </div>
+    </li>
+    <li>
+      <div class="when">Nov 28 · motion</div>
+      <h3>Animations, then making them smooth</h3>
+      <p>I added motion to both games: a curtain and fanfare to start Mic Drop, stage beams and mirror-ball flecks behind it, and cards that deal in. Crimson Dash got a Harvard Yard gate intro, a 3-2-1-Go countdown, falling leaves, the route lighting up at each stop, and confetti on a high score.</p>
+      <p>Some of Mic Drop's animations lagged. The fix was to run all the background motion from one loop at 30 frames per second, draw the background at normal resolution, pre-draw the flecks once and reuse them, and stop animating blur. After that it held a steady frame rate. I also caught two things that didn't make sense: the count-in was "5, 6, 7, 8" (a dance count) and is now "3, 2, 1, Go!", and the game called people "dancers" when they're players.</p>
+      <div class="strip">
+        <figure><img src="img/v4-crimson-gate.jpg" width="1000" height="791" alt="Crimson Dash Harvard Yard gate intro"><figcaption>Crimson Dash gate intro</figcaption></figure>
+        <figure><img src="img/v4-crimson-countdown.jpg" width="422" height="700" alt="Crimson Dash 3-2-1 countdown"><figcaption>3-2-1-Go</figcaption></figure>
+      </div>
+    </li>
+    <li class="big">
+      <div class="when">Nov 29 · ship</div>
+      <h3>Public, on GitHub Pages</h3>
+      <p>Both games, and this page, are served from the repo's <code>docs/</code> folder, so anyone with the link can play them. That includes my professors and anyone who taps my card.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="wrap" id="build">
+  <div class="eyebrow">How they're built</div>
+  <h2>Small, single-file games</h2>
+  <p class="lede">I built these with Claude Code. I decided what each game should be and feel like, played every version, and gave feedback. Claude wrote and tested the code.</p>
+
+  <div class="loop">
+    <div><b>Describe</b><span>What the game is, who plays it, what it should feel like</span></div>
+    <div><b>Build</b><span>Claude writes the change into one HTML file</span></div>
+    <div><b>Check</b><span>Run it in a headless browser, take screenshots, measure frame times</span></div>
+    <div><b>Play &amp; react</b><span>I play it and say what's off, and the loop starts again</span></div>
+  </div>
+
+  <div class="cols" style="margin-top:26px">
+    <div class="box">
+      <h3>One file each</h3>
+      <p>Each game is a single HTML file with no images or downloads. Everything is drawn in code: the track and city in Crimson Dash, the stage and mirror ball in Mic Drop. That means a game opens anywhere from one link, even on a phone in a dorm room.</p>
+    </div>
+    <div class="box">
+      <h3>Sound from code</h3>
+      <p>The music is made live in the browser with the Web Audio API instead of audio files. In Mic Drop, that lets the beat speed up every round (112 to 168 bpm) and cut out at a random moment, with fake-out breakdowns along the way.</p>
+    </div>
+    <div class="box">
+      <h3>Built to be fair and smooth</h3>
+      <ul>
+        <li>Background motion runs at 30 fps, and only movement and fades are animated</li>
+        <li>Animations turn off for people who ask their device to reduce motion</li>
+        <li>Crimson Dash saves your best run and multiplier on your device</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:40px">Mechanic cards from class they use</h3>
+  <p style="color:var(--muted);margin-top:6px">Crimson Dash</p>
+  <div class="cards">
+    <span class="chip"><i>02</i> Core loop</span><span class="chip"><i>08</i> Real-time pressure</span><span class="chip"><i>11</i> Escalation</span><span class="chip"><i>34</i> Movement &amp; position</span><span class="chip"><i>39</i> Location play</span><span class="chip"><i>47</i> Quests &amp; missions</span><span class="chip"><i>12</i> Chance</span><span class="chip"><i>50</i> Feedback</span>
+  </div>
+  <p style="color:var(--muted);margin-top:16px">Mic Drop</p>
+  <div class="cards">
+    <span class="chip"><i>06</i> Timer &amp; countdown</span><span class="chip"><i>14</i> Hidden information</span><span class="chip"><i>07</i> Turn order</span><span class="chip"><i>11</i> Escalation</span><span class="chip"><i>04</i> Lives</span><span class="chip"><i>24</i> The spect-actor</span>
+  </div>
+</section>
+
+<section class="wrap" id="nfc">
+  <div class="eyebrow">The NFC card</div>
+  <h2>Tap to see my work</h2>
+  <div class="nfc">
+    <div>
+      <p>In class we got blank NFC cards and learned how phones read them. I used a phone NFC app to write one link onto my card: my portfolio, <a href="https://ilandrade.github.io">ilandrade.github.io</a>. The portfolio links to my GitHub, where this repo and my other projects are.</p>
+      <p>I've started using it with people I've begun micro-working with. When we meet, they tap their phone on the card and my portfolio opens. There's no app to install and no typing out a URL.</p>
+      <dl class="terms">
+        <dt>Direction</dt><dd>Card → phone. The card sends the link and the phone opens it.</dd>
+        <dt>Scale</dt><dd>One card, many people. Everyone who taps gets the same link.</dd>
+        <dt>Payload</dt><dd>A URL, the one thing iPhones and Androids both open reliably from a tap.</dd>
+        <dt>Static vs. live</dt><dd>The card itself never changes, but the site it points to does. Every time I update my portfolio, the same card shows the new work.</dd>
+      </dl>
+      <p class="quote">The card is fixed, but what it shows keeps growing as I add work.</p>
+    </div>
+    <svg class="diagram" viewBox="0 0 420 380" role="img" aria-label="Diagram: a phone taps the NFC card, which opens ilandrade.github.io, which links to GitHub, where this repo and its games are">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="fillc"/></marker></defs>
+      <!-- card -->
+      <rect x="20" y="40" width="150" height="94" rx="10" class="fillp stroke" stroke-width="1.5"/>
+      <path d="M128 70a14 14 0 0 1 0 34M136 62a24 24 0 0 1 0 50M144 54a34 34 0 0 1 0 66" fill="none" class="stroke" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="34" y="66" class="t">NFC card</text>
+      <text x="34" y="86" class="tm">ilandrade.</text>
+      <text x="34" y="102" class="tm">github.io</text>
+      <!-- phone -->
+      <rect x="280" y="20" width="96" height="160" rx="16" class="fillp stroke" stroke-width="1.5"/>
+      <rect x="312" y="30" width="32" height="5" rx="2.5" class="fillc"/>
+      <text x="328" y="96" text-anchor="middle" class="t">their</text>
+      <text x="328" y="114" text-anchor="middle" class="t">phone</text>
+      <path d="M176 88H272" class="stroke" stroke-width="1.5" stroke-dasharray="4 5" fill="none" marker-end="url(#ar)"/>
+      <text x="224" y="78" text-anchor="middle" class="tm">tap</text>
+      <!-- portfolio -->
+      <path d="M328 186V222" class="stroke" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+      <rect x="230" y="228" width="180" height="44" rx="22" class="fillc"/>
+      <text x="320" y="255" text-anchor="middle" class="tc">my portfolio</text>
+      <!-- github -->
+      <path d="M300 272L170 298" class="stroke" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+      <rect x="20" y="300" width="180" height="44" rx="10" class="fillp stroke" stroke-width="1.5"/>
+      <text x="110" y="327" text-anchor="middle" class="t">GitHub projects</text>
+      <path d="M200 322H244" class="stroke" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+      <rect x="250" y="306" width="160" height="44" rx="10" class="fillp stroke" stroke-width="1.5"/>
+      <text x="330" y="333" text-anchor="middle" class="t">this repo + games</text>
+      <text x="110" y="370" text-anchor="middle" class="tm">same card · always current</text>
+    </svg>
+  </div>
+</section>
+
+<footer class="wrap">
+  Isabella Andrade · TDM 155AI, Fall 2026<br>
+  <a href="./crimson-dash/">Crimson Dash</a> · <a href="./mic-drop/">Mic Drop</a> · <a href="https://github.com/ilandrade/tdm155ai-week-11-isabella">Repo</a> · <a href="https://ilandrade.github.io">Portfolio</a>
+</footer>
+
+</body>
+</html>

@@ -1,6 +1,6 @@
 // My week 11 games. Each one is its own standalone site in sites/<slug>/ at the repo root
 // (game.html is the page, build.sh wraps it as index.html and copies it to public/sites/<slug>/).
-// siteUrl is the published copy anyone can play from a link. inspiredBy credits the mechanic cards it builds on.
+// siteUrl is the public GitHub Pages copy (docs/<slug>/). inspiredBy credits the mechanic cards it builds on.
 const card = (n, slug, title, note) => ({ title: `${n} ${title}`, href: `/elements/mechanics/cards/${n}-${slug}`, note });
 
 export const MY_GAMES = [
@@ -9,7 +9,7 @@ export const MY_GAMES = [
     title: "Crimson Dash",
     kind: "Solo",
     detail: "a solo runner. You're late for your 9am: sprint from Harvard Yard through the Square, over the Charles and down Comm Ave to Boston Common, dodging tour groups, scooters and buses and grabbing coffee.",
-    siteUrl: "https://claude.ai/artifact/8XueyKr8tnz7cmNUxN6Pz3",
+    siteUrl: "https://ilandrade.github.io/tdm155ai-week-11-isabella/crimson-dash/",
     inspiredBy: [
       { title: "My mechanics breakdown: Subway Surfers", href: "/my-work/01-game-mechanics-breakdown", note: "the endless-runner loop, missions and power-ups" },
       card("02", "core-loop", "Core loop", "dodge until you crash"),
@@ -27,7 +27,7 @@ export const MY_GAMES = [
     title: "Mic Drop",
     kind: "Group",
     detail: "a party game for 3–12 players and one phone. The phone is the mic: do the prompt (hum, sing, name three, act, rhyme), pass it left, and don't be holding it when the music cuts out.",
-    siteUrl: "https://claude.ai/artifact/Fg17kTtPgJQ7CpC1cRbM9j",
+    siteUrl: "https://ilandrade.github.io/tdm155ai-week-11-isabella/mic-drop/",
     inspiredBy: [
       card("06", "timer-and-countdown", "Timer and countdown", "the song is the timer"),
       card("14", "hidden-information", "Hidden information", "nobody knows when it cuts"),
