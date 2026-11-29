@@ -27,7 +27,7 @@
   [hidden] { display: none !important; }
   html, body { background: var(--maroon); color: var(--cream); }
   body { font-family: var(--body); font-size: 16px; line-height: 1.55; }
-  .page { max-width: 1040px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+  .page { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
   header { display: grid; gap: 6px; }
   .eyebrow { margin: 0; color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
   h1 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(44px, 9vw, 84px); line-height: .95; letter-spacing: .01em; text-wrap: balance; color: var(--cream); text-shadow: 3px 3px 0 var(--crimson); }
@@ -48,7 +48,7 @@
   .missions li { display: grid; grid-template-columns: 1.4em 1fr; }
   .missions li.done { color: var(--gold); }
   .missions em { color: var(--muted); font-style: normal; }
-  .btn { padding: 12px 26px; border: 0; border-radius: 999px; background: var(--crimson); color: var(--cream); font: 800 16px var(--body); letter-spacing: .02em; cursor: pointer; box-shadow: 0 4px 0 #6e1022; }
+  .btn { position: relative; overflow: hidden; padding: 12px 26px; border: 0; border-radius: 999px; background: var(--crimson); color: var(--cream); font: 800 16px var(--body); letter-spacing: .02em; cursor: pointer; box-shadow: 0 4px 0 #6e1022; }
   .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #6e1022; }
   .btn:focus-visible, .pad button:focus-visible, .quiet:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .quiet { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 600 13px var(--body); cursor: pointer; }
@@ -74,9 +74,48 @@
   .legend b { display: block; color: var(--cream); }
   .legend small { color: var(--muted); font-size: 13px; }
   footer { color: var(--muted); font-size: 12px; }
-  @media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+  /* behind the page: falling leaves; in front of it: confetti */
+  #leaves { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 25; }
+  /* screens stagger in */
+  .enter > * { animation: up .55s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  @keyframes up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  /* the Run button shimmers */
+  .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%); transform: translateX(-130%); animation: shine 3.2s ease-in-out infinite; pointer-events: none; }
+  @keyframes shine { 0%, 60% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+  /* the Yard gate that opens the page */
+  .gate { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; pointer-events: none; perspective: 1600px; overflow: hidden; }
+  .gate .leaf { position: absolute; top: 0; bottom: 0; width: 50%; will-change: transform; transition: transform 1.3s cubic-bezier(.6, 0, .2, 1);
+    background:
+      linear-gradient(transparent 14%, #17090c 14%, #17090c 16%, transparent 16%, transparent 84%, #17090c 84%, #17090c 86%, transparent 86%),
+      repeating-linear-gradient(90deg, transparent 0 26px, #17090c 26px 32px),
+      linear-gradient(180deg, #4a1620, #2b0d12); }
+  .gate .leaf::before { content: ""; position: absolute; top: 0; bottom: 0; width: 34px;
+    background: repeating-linear-gradient(0deg, #8b3a2b 0 14px, #6e2a1f 14px 16px), #8b3a2b; box-shadow: 0 0 0 2px #17090c; }
+  .gate .l { left: 0; transform-origin: left center; } .gate .l::before { left: 0; }
+  .gate .r { right: 0; transform-origin: right center; } .gate .r::before { right: 0; }
+  .gate.open .l { transform: rotateY(100deg); } .gate.open .r { transform: rotateY(-100deg); }
+  .gate .msg { position: relative; display: grid; gap: 10px; padding: 26px 30px; text-align: center; background: rgba(43, 13, 18, .92); border: 3px solid var(--cream); box-shadow: 0 0 0 6px var(--crimson); transition: opacity .35s ease, transform .6s ease; animation: up .6s ease-out both; }
+  .gate.open .msg { opacity: 0; transform: scale(1.12); }
+  .gate .msg strong { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 11vw, 72px); line-height: 1; color: var(--cream); text-shadow: 3px 3px 0 var(--crimson); }
+  /* 3, 2, 1, GO on the track */
+  .count { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; pointer-events: none; }
+  .count b { font-family: var(--display); font-weight: 400; font-size: 150px; line-height: 1; color: var(--cream); text-shadow: 6px 6px 0 var(--crimson); animation: pop .5s cubic-bezier(.2, 1.5, .4, 1) both; }
+  .count b.go { font-size: 110px; color: var(--gold); text-shadow: 5px 5px 0 #6e1022; }
+  @keyframes pop { from { opacity: 0; transform: scale(2.3) rotate(-8deg); } to { opacity: 1; transform: none; } }
+  /* the route lights up as you reach each stop */
+  .route li::before { transition: background .4s ease, border-color .4s ease; }
+  .route li.pulse::before { animation: pulse 1s ease-out 3; }
+  .route li.pulse strong { color: var(--gold); transition: color .3s; }
+  @keyframes pulse { from { box-shadow: 0 0 0 0 rgba(240, 181, 74, .85); } to { box-shadow: 0 0 0 14px rgba(240, 181, 74, 0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:active { transform: none; }
+    .enter > *, .btn::after, .gate .msg, .count b, .route li.pulse::before { animation: none !important; }
+    .gate .leaf { transition: none; }
+  }
 </style>
 
+<canvas id="leaves" aria-hidden="true"></canvas>
 <div class="page">
   <header>
     <p class="eyebrow">A solo runner · Cambridge to Boston</p>
@@ -89,6 +128,7 @@
       <div class="stage">
         <canvas id="track" width="360" height="600" aria-label="Crimson Dash track"></canvas>
         <div class="overlay" id="overlay"></div>
+        <div class="count" id="count" hidden></div>
       </div>
       <div class="pad" aria-label="Touch controls">
         <button type="button" id="padLeft" aria-label="Move left">←</button>
@@ -122,8 +162,11 @@
   </div>
 </div>
 
+<canvas id="confetti" aria-hidden="true"></canvas>
+
 <script>
 (() => {
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   // ---------------------------------------------------------------- rules
   const RULES = {
     startSpeed: 300, speedUp: 9, maxSpeed: 820,
@@ -211,6 +254,13 @@
     } catch (e) {}
   }
 
+  function beep(freq, len) {
+    if (muted) return;
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume();
+      const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain(); o.type = "square"; o.frequency.value = freq;
+      g.gain.setValueAtTime(.08, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(actx.destination); o.start(t); o.stop(t + len); } catch (e) {}
+  }
+
   // ---------------------------------------------------------------- track generation
   function makeRow(speed, zone) {
     const free = Math.floor(Math.random() * LANES);
@@ -283,7 +333,7 @@
     const pl = Math.round((run.x - LEFT - LANE_W / 2) / LANE_W);
 
     const zi = zoneIndexAt(run.stats.metres);
-    if (zi !== run.zone) { run.zone = zi; run.banner = { i: zi, life: 2.4 }; sound("zone"); }
+    if (zi !== run.zone) { run.zone = zi; run.banner = { i: zi, life: 2.4 }; sound("zone"); lightStop(run.stats.metres >= LOOP_AT ? ZONES.length : zi); }
     if (run.banner) { run.banner.life -= dt; if (run.banner.life <= 0) run.banner = null; }
 
     run.untilRow -= move;
@@ -406,7 +456,7 @@
   }
 
   function drawWorld(dist) {
-    const first = Math.floor((dist - PLAYER_Y - STRIP) / STRIP), lastK = Math.ceil((dist + (H - PLAYER_Y) + STRIP) / STRIP);
+    const first = Math.floor((dist - (H - PLAYER_Y) - STRIP) / STRIP), lastK = Math.ceil((dist + PLAYER_Y + STRIP) / STRIP);
     // Strip k covers world distance [k*STRIP, (k+1)*STRIP]; screen y = PLAYER_Y - (d - dist).
     for (let k = lastK; k >= first - 1; k--) {
       const yBottom = PLAYER_Y - (k * STRIP - dist), yTop = yBottom - STRIP;
@@ -536,23 +586,47 @@
     overlay.innerHTML = `<p class="eyebrow">8:52 AM · Harvard Yard</p><h2>Ready?</h2>
       <p>Best ${save.best.toLocaleString()} · Farthest ${Math.floor(save.farthest).toLocaleString()} m · Multiplier x${save.multiplier}</p>
       <h3>Missions</h3>${missionList(save.missions, save.done)}<button type="button" class="btn" id="go">Run (space)</button>`;
-    overlay.hidden = false;
+    overlay.hidden = false; stagger(overlay);
     document.getElementById("go").onclick = start;
   }
   function showOver() {
     const z = ZONES[zoneIndexAt(result.metres)];
-    overlay.innerHTML = `<p class="eyebrow">${result.newBest ? "New best!" : "Wiped out at " + z.name}</p><h2 class="big">${result.score.toLocaleString()}</h2>
+    overlay.innerHTML = `<p class="eyebrow">${result.newBest ? "New best!" : "Wiped out at " + z.name}</p><h2 class="big" id="scoreNum">0</h2>
       <p>${Math.floor(result.metres).toLocaleString()} m · ${result.coins} coffees · best ${save.best.toLocaleString()}</p>
       ${result.levelled ? `<p class="level-up">All three missions done. Multiplier is now x${save.multiplier}!</p>` : ""}
       <h3>${result.levelled ? "Missions finished" : "Missions"}</h3>${missionList(result.missions, result.done, result.stats)}
       <button type="button" class="btn" id="go">Run again (space)</button>`;
-    overlay.hidden = false;
+    overlay.hidden = false; stagger(overlay);
     document.getElementById("go").onclick = start;
+    countUp(document.getElementById("scoreNum"), result.score);
+    if (result.newBest || result.levelled) { confetti(); setTimeout(confetti, 700); }
+  }
+  function stagger(el) {
+    if (reduce) return;
+    [...el.children].forEach((c, i) => c.style.setProperty("--i", i));
+    el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter");
+  }
+  function countUp(el, to) {
+    if (reduce || !to) { el.textContent = to.toLocaleString(); return; }
+    const t0 = performance.now(), dur = 900;
+    (function f(now) { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(to * e).toLocaleString(); if (k < 1) requestAnimationFrame(f); })(t0);
+  }
+  function lightStop(i) {
+    const li = document.getElementById("route").children[i]; if (!li) return;
+    li.classList.add("reached", "pulse"); setTimeout(() => li.classList.remove("pulse"), 3200);
   }
   function start() {
-    run = newRun(); phase = "playing"; overlay.hidden = true;
-    cancelAnimationFrame(frame); last = performance.now(); frame = requestAnimationFrame(loop);
-    canvas.focus?.();
+    if (phase === "count" || phase === "playing") return;
+    run = newRun(); overlay.hidden = true; cancelAnimationFrame(frame); draw();
+    const go = () => { phase = "playing"; last = performance.now(); frame = requestAnimationFrame(loop); };
+    if (reduce) return go();
+    phase = "count";
+    const box = document.getElementById("count"); box.hidden = false;
+    ["3", "2", "1", "GO!"].forEach((n, i) => setTimeout(() => {
+      box.innerHTML = `<b class="${i === 3 ? "go" : ""}">${n}</b>`; beep(i === 3 ? 1320 : 660, i === 3 ? .35 : .12);
+      if (i === 3) { go(); setTimeout(() => { box.hidden = true; box.innerHTML = ""; }, 450); }
+    }, i * 600));
   }
   function endRun() {
     const s = run.stats, prevBest = save.best;
@@ -574,6 +648,7 @@
   // ---------------------------------------------------------------- input
   window.addEventListener("keydown", (e) => {
     const k = e.key.toLowerCase();
+    if (phase === "count") { if (k === " " || k.startsWith("arrow")) e.preventDefault(); return; }
     if (phase !== "playing") { if (k === " " || k === "enter") { e.preventDefault(); start(); } return; }
     const m = { arrowleft: "left", a: "left", arrowright: "right", d: "right", arrowup: "jump", w: "jump", " ": "jump", arrowdown: "slide", s: "slide" }[k];
     if (m) { e.preventDefault(); act(m); }
@@ -591,7 +666,61 @@
   const muteBtn = document.getElementById("mute");
   muteBtn.onclick = () => { muted = !muted; muteBtn.textContent = muted ? "Sound off" : "Sound on"; };
 
-  renderRoute(); draw(); showReady();
+  // ---------------------------------------------------------------- ambient: leaves behind the page, confetti, the gate
+  const lv = document.getElementById("leaves"), lc = lv.getContext("2d");
+  const LEAF_COLORS = ["#b3203a", "#d9822b", "#f0b54a", "#8c1c2e"];
+  const leafSprites = LEAF_COLORS.map((col) => {
+    const c = document.createElement("canvas"); c.width = 28; c.height = 28; const g = c.getContext("2d");
+    g.translate(14, 14); g.fillStyle = col; g.beginPath(); g.moveTo(0, -12); g.quadraticCurveTo(11, -4, 0, 12); g.quadraticCurveTo(-11, -4, 0, -12); g.fill();
+    g.strokeStyle = "rgba(0,0,0,.25)"; g.lineWidth = 1; g.beginPath(); g.moveTo(0, -10); g.lineTo(0, 12); g.stroke(); return c;
+  });
+  const leaves = Array.from({ length: 22 }, () => ({ x: Math.random(), y: Math.random(), s: .6 + Math.random() * .8, v: .02 + Math.random() * .03,
+    sw: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * 1.5, k: Math.floor(Math.random() * leafSprites.length) }));
+  let leafLast = performance.now(), leafPaint = 0;
+  function leafTick(now) {
+    requestAnimationFrame(leafTick);
+    if (document.hidden || now - leafPaint < 33) return;
+    const dt = Math.min(.1, (now - leafLast) / 1000); leafLast = now; leafPaint = now;
+    const W = innerWidth, H = innerHeight;
+    if (lv.width !== W || lv.height !== H) { lv.width = W; lv.height = H; }
+    lc.clearRect(0, 0, W, H); lc.globalAlpha = .55;
+    for (const f of leaves) {
+      f.y += f.v * dt; f.sw += dt * 1.2; f.rot += f.vr * dt;
+      if (f.y > 1.05) { f.y = -.05; f.x = Math.random(); }
+      const x = f.x * W + Math.sin(f.sw) * 30, y = f.y * H, size = 22 * f.s;
+      lc.save(); lc.translate(x, y); lc.rotate(f.rot); lc.scale(1, .55 + .45 * Math.abs(Math.cos(f.sw)));
+      lc.drawImage(leafSprites[f.k], -size / 2, -size / 2, size, size); lc.restore();
+    }
+    lc.globalAlpha = 1;
+  }
+  if (!reduce) requestAnimationFrame(leafTick);
+
+  function confetti() {
+    if (reduce) return;
+    const cv = document.getElementById("confetti"), c = cv.getContext("2d"), W = innerWidth, H = innerHeight;
+    cv.width = W; cv.height = H;
+    const box = canvas.getBoundingClientRect();
+    const bits = Array.from({ length: 80 }, () => ({ x: box.left + box.width / 2, y: box.top + box.height * .35, vx: (Math.random() - .5) * 10, vy: -Math.random() * 10 - 2,
+      w: 4 + Math.random() * 5, h: 3 + Math.random() * 4, spin: Math.random() * 6, col: ["#b3203a", "#f0b54a", "#f6ede4"][Math.floor(Math.random() * 3)] }));
+    let n = 0;
+    (function f() {
+      c.clearRect(0, 0, W, H);
+      for (const b of bits) { b.vy += .25; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.spin += .18;
+        c.save(); c.translate(b.x, b.y); c.rotate(b.spin); c.scale(1, Math.cos(b.spin * 1.7)); c.fillStyle = b.col; c.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); c.restore(); }
+      if (++n < 140) requestAnimationFrame(f); else c.clearRect(0, 0, W, H);
+    })();
+  }
+
+  function gate() {
+    if (reduce) return;
+    const el = document.createElement("div"); el.className = "gate";
+    el.innerHTML = '<div class="leaf l"></div><div class="leaf r"></div><div class="msg"><span class="eyebrow">8:52 AM · The Yard gates</span><strong>Crimson Dash</strong></div>';
+    document.body.appendChild(el);
+    setTimeout(() => el.classList.add("open"), 1100);
+    setTimeout(() => el.remove(), 2600);
+  }
+
+  renderRoute(); draw(); showReady(); gate();
   if (document.fonts) document.fonts.ready.then(() => { if (phase !== "playing") draw(); });
 })();
 </script>

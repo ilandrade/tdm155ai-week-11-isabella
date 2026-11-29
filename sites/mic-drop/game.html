@@ -95,7 +95,7 @@
   .deal { animation: deal .5s cubic-bezier(.2, .8, .2, 1) both; }
   @keyframes deal { from { opacity: 0; transform: perspective(800px) rotateY(-75deg) translateX(-24px); } to { opacity: 1; transform: none; } }
   .dancer.swap { animation: swap .45s ease-out both; }
-  @keyframes swap { from { opacity: 0; letter-spacing: .18em; filter: blur(8px); } to { opacity: 1; letter-spacing: normal; filter: none; } }
+  @keyframes swap { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
   .board .pips i.lost { animation: lost 1s ease-in .45s both; }
   @keyframes lost { 0% { background: var(--gold); transform: rotate(45deg) scale(1); } 35% { background: var(--rose); border-color: var(--rose); transform: rotate(45deg) scale(2); } 100% { background: transparent; transform: rotate(45deg) scale(1); } }
   /* gold buttons shimmer */
@@ -104,7 +104,7 @@
   @keyframes shine { 0%, 62% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
   /* the curtain that opens the show */
   .curtain { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
-  .curtain .half { position: absolute; top: 0; bottom: 0; width: 51%; background: repeating-linear-gradient(90deg, #0b1140 0 16px, #1b2670 16px 28px, #0f1650 28px 42px); box-shadow: inset 0 -16px 0 var(--gold-lo), inset 0 -19px 0 var(--gold); transition: transform 1.1s cubic-bezier(.7, 0, .2, 1); }
+  .curtain .half { position: absolute; will-change: transform; top: 0; bottom: 0; width: 51%; background: repeating-linear-gradient(90deg, #0b1140 0 16px, #1b2670 16px 28px, #0f1650 28px 42px); box-shadow: inset 0 -16px 0 var(--gold-lo), inset 0 -19px 0 var(--gold); transition: transform 1.1s cubic-bezier(.7, 0, .2, 1); }
   .curtain .l { left: 0; border-right: 2px solid var(--gold-lo); } .curtain .r { right: 0; border-left: 2px solid var(--gold-lo); }
   .curtain.open .l { transform: translateX(-104%); } .curtain.open .r { transform: translateX(104%); }
   .curtain .msg { position: relative; display: grid; gap: 8px; text-align: center; transition: opacity .35s ease, transform .6s ease; animation: up .6s ease-out both; }
@@ -275,7 +275,7 @@
     c.fillStyle = glow; c.fillRect(0, 0, S, S);
     c.save(); c.beginPath(); c.arc(cx, cy, r, 0, 6.283); c.clip();
     c.fillStyle = "#1a2050"; c.fillRect(cx - r, cy - r, r * 2, r * 2);
-    const rows = 12, cols = 18;
+    const rows = 12, cols = 18, grid = new Path2D();
     for (let i = 0; i < rows; i++) {
       const lat0 = -Math.PI / 2 + (i / rows) * Math.PI, lat1 = lat0 + Math.PI / rows;
       for (let j = 0; j < cols; j++) {
@@ -289,9 +289,10 @@
         const tone = Math.round(70 + lit * 185);
         c.fillStyle = `rgb(${tone},${Math.round(tone * .93)},${Math.round(tone * .78)})`;
         c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineTo(e[0], e[1]); c.closePath(); c.fill();
-        c.strokeStyle = "rgba(7,11,36,.55)"; c.lineWidth = .7; c.stroke();
+        grid.moveTo(a[0], a[1]); grid.lineTo(b[0], b[1]); grid.lineTo(d[0], d[1]); grid.lineTo(e[0], e[1]); grid.closePath();
       }
     }
+    c.strokeStyle = "rgba(7,11,36,.55)"; c.lineWidth = .7; c.stroke(grid);
     const shade = c.createRadialGradient(cx - r * .35, cy - r * .4, r * .1, cx, cy, r); shade.addColorStop(0, "rgba(255,255,255,.18)"); shade.addColorStop(1, "rgba(7,11,36,.55)");
     c.fillStyle = shade; c.fillRect(cx - r, cy - r, r * 2, r * 2); c.restore();
     // sparkles
@@ -302,15 +303,14 @@
       c.beginPath(); c.moveTo(x - s, y); c.lineTo(x + s, y); c.moveTo(x, y - s); c.lineTo(x, y + s); c.stroke();
     }
   }
-  function ballLoop() { ballSpin += ballFast ? .012 : .003; drawBall(); ballFrame = requestAnimationFrame(ballLoop); }
-  function startBall() { cancelAnimationFrame(ballFrame); if (reduce) drawBall(); else ballLoop(); }
+  function startBall() { drawBall(); } // the shared ticker below keeps it spinning
 
   // ---------------------------------------------------------------- sequins
   function sequins() {
     if (reduce) return;
-    const cv = document.getElementById("sequins"), c = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
+    const cv = document.getElementById("sequins"), c = cv.getContext("2d"), dpr = 1;
     cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const bits = Array.from({ length: 90 }, () => ({ x: innerWidth / 2, y: innerHeight * .3, vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 2,
+    const bits = Array.from({ length: 70 }, () => ({ x: innerWidth / 2, y: innerHeight * .3, vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 2,
       r: 2 + Math.random() * 3, spin: Math.random() * 6, hue: Math.random() < .8 ? "gold" : "rose" }));
     let t = 0;
     (function frame() {
@@ -431,37 +431,45 @@
   }
 
   // ---------------------------------------------------------------- the stage behind everything
+  // Soft light doesn't need retina pixels: the background draws at 1x, at 30 fps, from one pre-drawn fleck sprite.
   const bg = $("stagebg"), bgc = bg.getContext("2d");
-  const flecks = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), d: .3 + Math.random() * .7, r: .8 + Math.random() * 2.2, tw: Math.random() * 6.28 }));
-  let bgLast = performance.now(), bgDrift = 0;
+  const flecks = Array.from({ length: 56 }, () => ({ x: Math.random(), y: Math.random(), d: .3 + Math.random() * .7, r: .8 + Math.random() * 2.2, tw: Math.random() * 6.28 }));
+  const sprite = document.createElement("canvas"); sprite.width = sprite.height = 32;
+  (() => { const g = sprite.getContext("2d"), rg = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+    rg.addColorStop(0, "rgba(245,226,166,1)"); rg.addColorStop(.18, "rgba(245,226,166,.9)"); rg.addColorStop(.3, "rgba(245,226,166,.12)"); rg.addColorStop(1, "rgba(245,226,166,0)");
+    g.fillStyle = rg; g.fillRect(0, 0, 32, 32); })();
+  let bgLast = performance.now(), bgDrift = 0, lastPaint = 0;
   function stage(now) {
-    const dt = Math.min(.05, (now - bgLast) / 1000); bgLast = now;
-    const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
-    if (bg.width !== Math.round(W * dpr) || bg.height !== Math.round(H * dpr)) { bg.width = Math.round(W * dpr); bg.height = Math.round(H * dpr); }
-    bgc.setTransform(dpr, 0, 0, dpr, 0, 0); bgc.clearRect(0, 0, W, H);
+    const dt = Math.min(.1, (now - bgLast) / 1000); bgLast = now;
+    const W = innerWidth, H = innerHeight;
+    if (bg.width !== W || bg.height !== H) { bg.width = W; bg.height = H; }
+    bgc.clearRect(0, 0, W, H);
     const hot = ballFast ? 1 : .55, t = now / 1000;
     bgDrift += dt * (ballFast ? .06 : .02);
-    // two spotlight beams swinging from the top corners
-    for (const side of [-1, 1]) {
+    for (const side of [-1, 1]) { // two spotlight beams swinging from the top corners
       const ox = W / 2 + side * W * .55, oy = -30, len = H * 1.4;
       const ang = Math.PI / 2 - side * (.42 + .22 * Math.sin(t * (ballFast ? 1.4 : .6) + (side > 0 ? 0 : 2)));
-      const spread = .12, ex = Math.cos(ang), ey = Math.sin(ang);
-      const g = bgc.createLinearGradient(ox, oy, ox + ex * len, oy + ey * len);
+      const g = bgc.createLinearGradient(ox, oy, ox + Math.cos(ang) * len, oy + Math.sin(ang) * len);
       g.addColorStop(0, `rgba(245,226,166,${.16 * hot})`); g.addColorStop(1, "rgba(245,226,166,0)");
       bgc.fillStyle = g; bgc.beginPath(); bgc.moveTo(ox, oy);
-      bgc.lineTo(ox + Math.cos(ang - spread) * len, oy + Math.sin(ang - spread) * len);
-      bgc.lineTo(ox + Math.cos(ang + spread) * len, oy + Math.sin(ang + spread) * len); bgc.closePath(); bgc.fill();
+      bgc.lineTo(ox + Math.cos(ang - .12) * len, oy + Math.sin(ang - .12) * len);
+      bgc.lineTo(ox + Math.cos(ang + .12) * len, oy + Math.sin(ang + .12) * len); bgc.closePath(); bgc.fill();
     }
-    // mirror-ball flecks sweeping across the walls
-    for (const f of flecks) {
-      const x = (((f.x + bgDrift * f.d) % 1) + 1) % 1 * (W + 40) - 20, y = f.y * H;
-      const a = (.25 + .75 * Math.abs(Math.sin(t * 2 * f.d + f.tw))) * hot;
-      bgc.fillStyle = `rgba(245,226,166,${a * .7})`; bgc.beginPath(); bgc.arc(x, y, f.r, 0, 6.283); bgc.fill();
-      if (f.r > 2.6) { bgc.fillStyle = `rgba(245,226,166,${a * .07})`; bgc.beginPath(); bgc.arc(x, y, f.r * 4, 0, 6.283); bgc.fill(); }
+    for (const f of flecks) { // mirror-ball flecks sweeping across the walls
+      const x = (((f.x + bgDrift * f.d) % 1) + 1) % 1 * (W + 40) - 20, y = f.y * H, size = f.r * 9;
+      bgc.globalAlpha = (.25 + .75 * Math.abs(Math.sin(t * 2 * f.d + f.tw))) * hot * .75;
+      bgc.drawImage(sprite, x - size / 2, y - size / 2, size, size);
     }
-    if (!reduce) requestAnimationFrame(stage);
+    bgc.globalAlpha = 1;
   }
-  requestAnimationFrame(stage);
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (document.hidden || now - lastPaint < 33) return; // ~30 fps is plenty for ambient motion
+    lastPaint = now;
+    ballSpin += ballFast ? .024 : .006;
+    drawBall(); stage(now);
+  }
+  if (reduce) stage(performance.now()); else requestAnimationFrame(tick);
 
   function startGame() {
     const clean = names.map((n) => n.trim()).filter(Boolean);
