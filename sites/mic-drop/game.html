@@ -2,177 +2,225 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Jost:wght@400;500;600&display=swap">
 <style>
-  /* Layout: one phone-sized stage that fills the screen. A spotlight from above, the mic in the middle, the prompt on a set-list card, one big Pass button at thumb height. */
+  /* Layout: a ballroom at night on one phone screen. A mirror ball hangs at the top, the dancer's name below it in a big italic serif,
+     the prompt on a gold-framed judge's card, one gold button at thumb height. Standings are a row of judges' paddles. */
   :root {
-    --night: #0e0a24;     /* the room with the lights down */
-    --stage: #1c1544;     /* raised panels */
-    --spot: #ffd84a;      /* spotlight, the accent */
-    --teal: #33e0c8;      /* second light */
-    --hot: #ff4f7b;       /* the drop */
-    --text: #f4f1ff;
-    --muted: #a59fcf;
-    --line: #342b6e;
-    --display: "Bungee", "Impact", "Arial Black", sans-serif;
-    --body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --midnight: #070b24;   /* the ballroom floor with the lights down */
+    --velvet: #101741;     /* raised panels */
+    --gold: #d9b45a;       /* the accent: trim, frames, paddles */
+    --gold-hi: #f5e2a6;    /* highlight on gold */
+    --gold-lo: #9c7a2b;    /* shadow on gold */
+    --champagne: #f4ecd8;  /* text */
+    --mist: #98a0c8;       /* secondary text */
+    --rose: #e0577f;       /* the drop */
+    --line: rgba(217, 180, 90, .28);
+    --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+    --body: "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
     color-scheme: dark;
   }
   [hidden] { display: none !important; }
-  html, body { height: 100%; background: var(--night); color: var(--text); }
-  body { font-family: var(--body); font-size: 16px; line-height: 1.5; }
-  .app { position: relative; min-height: 100%; max-width: 560px; margin: 0 auto; padding-block: 22px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; overflow: hidden; }
-  .beam { position: absolute; inset: -40px 0 auto; height: 420px; pointer-events: none; background: radial-gradient(ellipse 45% 80% at 50% 0, rgba(255, 216, 74, .28), transparent 70%); transform-origin: 50% 0; }
-  .live .beam { animation: sweep 2.4s ease-in-out infinite alternate; }
-  @keyframes sweep { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
-  header { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .logo { margin: 0; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1; color: var(--spot); text-shadow: 0 0 18px rgba(255, 216, 74, .45); }
-  .round-tag { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-  .screen { position: relative; display: flex; flex-direction: column; gap: 16px; align-items: stretch; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; background: var(--midnight); color: var(--champagne); }
+  body { font-family: var(--body); font-size: 16px; line-height: 1.5;
+    background: radial-gradient(120% 60% at 50% -10%, #1c2766 0, transparent 60%), radial-gradient(80% 40% at 50% 110%, #1a1440 0, transparent 70%), var(--midnight); }
+  .app { position: relative; min-height: 100%; max-width: 520px; margin: 0 auto; padding-block: 18px 34px; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .logo { margin: 0; font-family: var(--display); font-style: italic; font-weight: 700; font-size: 26px; letter-spacing: .01em; color: var(--gold-hi); }
+  .label { font-size: 11px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+  .screen { display: flex; flex-direction: column; gap: 18px; }
   .center { text-align: center; align-items: center; }
-  h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(30px, 8vw, 44px); line-height: 1.05; text-wrap: balance; }
-  .muted { margin: 0; color: var(--muted); }
-  .names { display: grid; gap: 8px; }
-  .name-row { display: flex; gap: 8px; }
-  .name-row input { flex: 1; min-width: 0; padding: 13px 16px; border: 2px solid var(--line); border-radius: 12px; background: var(--stage); color: var(--text); font: 600 17px var(--body); }
-  .name-row input:focus { outline: none; border-color: var(--teal); }
-  .remove { width: 48px; border: 2px solid var(--line); border-radius: 12px; background: transparent; color: var(--muted); font-size: 22px; cursor: pointer; }
-  .btn { padding: 15px 24px; border: 0; border-radius: 16px; background: var(--spot); color: #1b1300; font: 800 18px var(--body); cursor: pointer; box-shadow: 0 5px 0 #b38f12; }
-  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b38f12; }
-  .btn.ghost { background: transparent; color: var(--teal); border: 2px solid var(--teal); box-shadow: none; padding: 11px 18px; font-size: 15px; }
-  .btn:disabled { opacity: .4; cursor: not-allowed; }
-  .btn:focus-visible, .remove:focus-visible, .mute:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
-  .error { margin: 0; color: var(--hot); font-weight: 600; }
-  .rules { margin: 0; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); font-size: 14px; }
-  .rules b { color: var(--text); }
+  .ball-wrap { position: relative; width: 132px; height: 150px; margin: -6px auto -8px; }
+  .ball-wrap::before { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 26px; background: linear-gradient(var(--gold-lo), var(--gold)); }
+  #ball { position: absolute; left: 0; top: 18px; width: 132px; height: 132px; }
+  h2 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(30px, 8vw, 40px); line-height: 1.1; text-wrap: balance; }
+  h2 em { font-style: italic; color: var(--gold-hi); }
+  .muted { margin: 0; color: var(--mist); }
 
-  .standings { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .standings li { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 12px; background: var(--stage); }
-  .standings li.has { outline: 2px solid var(--spot); }
-  .standings li.out { opacity: .4; text-decoration: line-through; }
-  .stars { color: var(--spot); letter-spacing: .12em; }
+  .names { display: grid; gap: 10px; }
+  .name-row { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; }
+  .name-row .n { font-family: var(--display); font-style: italic; color: var(--gold); font-size: 20px; text-align: right; }
+  .name-row input { min-width: 0; padding: 12px 2px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--champagne); font: 500 19px var(--body); border-radius: 0; }
+  .name-row input::placeholder { color: rgba(152, 160, 200, .55); }
+  .name-row input:focus { outline: none; border-bottom-color: var(--gold); }
+  .remove { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--mist); font-size: 18px; line-height: 1; cursor: pointer; }
+  .btn { position: relative; padding: 16px 26px; border: 0; border-radius: 999px; cursor: pointer; font: 600 15px var(--body); letter-spacing: .2em; text-transform: uppercase; color: #1d1405;
+    background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 45%, var(--gold-lo) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 8px 24px rgba(217, 180, 90, .18); }
+  .btn:active { filter: brightness(.92); }
+  .btn.text { padding: 10px 14px; background: none; box-shadow: none; color: var(--gold); letter-spacing: .16em; font-size: 12px; }
+  .btn:disabled { opacity: .35; cursor: not-allowed; }
+  .btn:focus-visible, .remove:focus-visible, .mute:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 4px; }
+  .error { margin: 0; color: var(--rose); font-weight: 500; }
+  .rules { margin: 0; padding: 16px 18px; border: 1px solid var(--line); color: var(--mist); font-size: 14px; line-height: 1.6; }
+  .rules b { color: var(--champagne); font-weight: 600; }
 
-  .mic { font-size: 84px; line-height: 1; filter: drop-shadow(0 0 22px rgba(255, 216, 74, .5)); }
-  .live .mic { animation: bob .5s ease-in-out infinite alternate; }
-  @keyframes bob { from { transform: rotate(-8deg) translateY(0); } to { transform: rotate(8deg) translateY(-6px); } }
-  .holder { margin: 0; font-family: var(--display); font-size: clamp(32px, 9vw, 48px); line-height: 1; color: var(--text); }
-  .card { padding: 22px 20px; border-radius: 18px; background: var(--stage); border: 3px solid var(--teal); text-align: center; }
-  .card .kind { margin: 0; color: var(--teal); font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
-  .card .prompt { margin: 8px 0; font-size: clamp(25px, 6.5vw, 34px); font-weight: 800; line-height: 1.15; text-wrap: balance; }
-  .card .how { margin: 0; color: var(--muted); font-size: 14px; }
-  .card.k-hum { border-color: var(--spot); } .card.k-hum .kind { color: var(--spot); }
-  .card.k-sing { border-color: var(--hot); } .card.k-sing .kind { color: var(--hot); }
-  .card.k-act { border-color: #b98bff; } .card.k-act .kind { color: #b98bff; }
-  .pass { align-self: stretch; padding: 22px; font-size: 22px; }
-  .eq { display: flex; justify-content: center; gap: 5px; height: 28px; align-items: flex-end; }
-  .eq i { width: 7px; border-radius: 3px; background: var(--teal); height: 30%; }
-  .live .eq i { animation: eq .45s ease-in-out infinite alternate; }
-  .eq i:nth-child(2) { animation-delay: .1s; } .eq i:nth-child(3) { animation-delay: .25s; } .eq i:nth-child(4) { animation-delay: .05s; } .eq i:nth-child(5) { animation-delay: .3s; }
-  @keyframes eq { from { height: 20%; } to { height: 100%; } }
-  .drop-word { margin: 0; font-family: var(--display); font-size: clamp(54px, 16vw, 92px); line-height: .95; color: var(--hot); text-shadow: 0 0 30px rgba(255, 79, 123, .6); animation: slam .45s cubic-bezier(.2, 1.6, .4, 1); }
-  @keyframes slam { from { transform: scale(2.4) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
-  .loser { margin: 0; font-size: 22px; font-weight: 800; }
-  .flash { position: fixed; inset: 0; pointer-events: none; background: var(--hot); opacity: 0; }
-  .flash.on { animation: flash .6s ease-out; }
-  @keyframes flash { from { opacity: .55; } to { opacity: 0; } }
-  .mute { align-self: center; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 600 13px var(--body); cursor: pointer; }
-  footer { color: var(--muted); font-size: 12px; text-align: center; }
-  @media (prefers-reduced-motion: reduce) { .beam, .mic, .eq i, .drop-word, .flash.on { animation: none !important; } }
+  /* the judges' paddles: one per player, gold when they still have stars */
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 10px; width: 100%; margin: 0; padding: 0; list-style: none; }
+  .board li { display: grid; justify-items: center; gap: 6px; padding: 12px 6px 10px; border: 1px solid var(--line); background: rgba(16, 23, 65, .7); }
+  .board li.has { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+  .board li.out { opacity: .35; }
+  .board .who { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; }
+  .board .pips { display: flex; gap: 5px; }
+  .board .pips i { width: 9px; height: 9px; transform: rotate(45deg); border: 1px solid var(--gold); }
+  .board .pips i.on { background: var(--gold); }
+
+  .now { display: grid; gap: 2px; justify-items: center; }
+  .dancer { margin: 0; font-family: var(--display); font-style: italic; font-weight: 700; font-size: clamp(40px, 12vw, 58px); line-height: 1; color: var(--champagne); }
+  .card { position: relative; width: calc(100% - 12px); padding: 26px 22px 22px; background: var(--velvet); border: 1px solid var(--gold); outline: 1px solid var(--line); outline-offset: 5px; text-align: center; }
+  .card .kind { margin: 0; }
+  .card .prompt { margin: 10px 0 8px; font-family: var(--display); font-weight: 500; font-size: clamp(26px, 7vw, 34px); line-height: 1.15; text-wrap: balance; }
+  .card .prompt small { display: block; margin-top: 6px; font-family: var(--body); font-size: 15px; font-weight: 500; letter-spacing: .04em; color: var(--mist); }
+  .card .how { margin: 0; color: var(--mist); font-size: 14px; }
+  .card.secret { border-color: var(--rose); }
+  .card.secret .kind { color: var(--rose); }
+  .idea { min-height: 3.2em; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mist); }
+  .idea span { display: inline-block; color: var(--gold-hi); font-style: italic; font-family: var(--display); font-size: 17px; transition: opacity .35s ease; }
+  .idea span.fade { opacity: 0; }
+  .pass { align-self: stretch; padding: 20px; font-size: 16px; }
+  .count { margin: 0; color: var(--mist); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  .drop-line { margin: 0; font-family: var(--display); font-style: italic; font-weight: 700; font-size: clamp(46px, 14vw, 72px); line-height: 1; color: var(--rose); animation: rise .5s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .verdict { margin: 0; font-size: 19px; }
+  .verdict b { font-family: var(--display); font-style: italic; font-size: 24px; font-weight: 700; color: var(--champagne); }
+  #sequins { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .mute { align-self: center; padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--mist); font: 500 12px var(--body); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+  footer { color: var(--mist); font-size: 12px; text-align: center; opacity: .8; }
+  @media (prefers-reduced-motion: reduce) { .drop-line { animation: none; } .idea span { transition: none; } }
 </style>
 
 <div class="app" id="app">
-  <div class="beam" aria-hidden="true"></div>
   <header>
     <h1 class="logo">Mic Drop</h1>
-    <span class="round-tag" id="roundTag">3–12 players · one phone</span>
+    <span class="label" id="roundTag">3–12 players · one phone</span>
   </header>
   <main class="screen" id="screen"></main>
   <button type="button" class="mute" id="mute">Music on</button>
-  <footer>A party game for TDM 155AI, week 11 (games).</footer>
-  <div class="flash" id="flash"></div>
+  <footer>A party game for TDM 155AI, week 11 (games). Song titles are prompts only; no recordings are played.</footer>
 </div>
+<canvas id="sequins" aria-hidden="true"></canvas>
 
 <script>
 (() => {
-  // ---------------------------------------------------------------- rules and the set list
+  // ---------------------------------------------------------------- rules
   const RULES = { minPlayers: 3, maxPlayers: 12, lives: 3, skips: 1,
-    song: { min: 25, max: 45, shrink: 3, floorMin: 8, floorMax: 18 }, // how long the music plays before it cuts, in seconds
+    song: { min: 25, max: 45, shrink: 3, floorMin: 8, floorMax: 18 }, // seconds the music plays before it stops
     bpm: { start: 112, step: 8, max: 168 } };
   const songLength = (round) => {
     const s = RULES.song, lo = Math.max(s.floorMin, s.min - s.shrink * (round - 1)), hi = Math.max(s.floorMax, s.max - s.shrink * (round - 1));
     return lo + Math.random() * (hi - lo);
   };
+
+  // ---------------------------------------------------------------- the set list
   const KINDS = {
-    hum: { label: "Hum it", how: "Hum until someone guesses the song. No words!" },
+    song: { label: "Hum this", how: "Only you look. Hum it, no words, until someone names it.", secret: true },
+    hum: { label: "Hum it", how: "Pick any song that fits and hum it until someone guesses." },
     sing: { label: "Sing it", how: "Sing a line from any song with this word in it." },
-    name: { label: "Name 3", how: "Say three. No repeats from earlier in the game." },
-    act: { label: "Act it", how: "Act it out, no sounds, until someone guesses." },
+    name: { label: "Name three", how: "No repeats from earlier in the game." },
+    act: { label: "Act it", how: "No sounds. Act until someone guesses." },
     rhyme: { label: "Rhyme", how: "Say three words that rhyme with it." },
   };
+  // Real songs for "Hum this": the holder sees the title and hums it for the group.
+  const SONGS = [
+    ["Dancing Queen", "ABBA"], ["Mamma Mia", "ABBA"], ["Boogie Wonderland", "Earth, Wind & Fire"], ["September", "Earth, Wind & Fire"],
+    ["Bohemian Rhapsody", "Queen"], ["We Will Rock You", "Queen"], ["Billie Jean", "Michael Jackson"], ["Thriller", "Michael Jackson"],
+    ["Sweet Caroline", "Neil Diamond"], ["Don't Stop Believin'", "Journey"], ["Livin' on a Prayer", "Bon Jovi"], ["Take On Me", "a-ha"],
+    ["Africa", "Toto"], ["Girls Just Want to Have Fun", "Cyndi Lauper"], ["I Wanna Dance with Somebody", "Whitney Houston"], ["Y.M.C.A.", "Village People"],
+    ["Wannabe", "Spice Girls"], ["I Want It That Way", "Backstreet Boys"], ["...Baby One More Time", "Britney Spears"], ["Toxic", "Britney Spears"],
+    ["Hey Ya!", "OutKast"], ["Crazy in Love", "Beyoncé"], ["Single Ladies", "Beyoncé"], ["Mr. Brightside", "The Killers"],
+    ["Seven Nation Army", "The White Stripes"], ["Hips Don't Lie", "Shakira"], ["Umbrella", "Rihanna"], ["Bad Romance", "Lady Gaga"],
+    ["Rolling in the Deep", "Adele"], ["Call Me Maybe", "Carly Rae Jepsen"], ["Party in the U.S.A.", "Miley Cyrus"], ["Uptown Funk", "Mark Ronson ft. Bruno Mars"],
+    ["Happy", "Pharrell Williams"], ["Shake It Off", "Taylor Swift"], ["Love Story", "Taylor Swift"], ["Shape of You", "Ed Sheeran"],
+    ["Despacito", "Luis Fonsi"], ["Old Town Road", "Lil Nas X"], ["Blinding Lights", "The Weeknd"], ["Levitating", "Dua Lipa"],
+    ["Bad Guy", "Billie Eilish"], ["drivers license", "Olivia Rodrigo"], ["As It Was", "Harry Styles"], ["Flowers", "Miley Cyrus"],
+    ["Espresso", "Sabrina Carpenter"], ["Let It Go", "Frozen"], ["Under the Sea", "The Little Mermaid"], ["Circle of Life", "The Lion King"],
+    ["Defying Gravity", "Wicked"], ["Super Mario Bros. theme", "Koji Kondo"], ["Star Wars main title", "John Williams"], ["Shipping Up to Boston", "Dropkick Murphys"],
+  ];
+  // Category prompts, each with real examples that rotate under the card when someone's stuck.
   const PROMPTS = [
-    ["hum", "A song from a Disney movie"], ["hum", "Happy Birthday, but sad"], ["hum", "A Christmas song"], ["hum", "A song by Taylor Swift"],
-    ["hum", "A TV show theme"], ["hum", "A song from a musical"], ["hum", "A national anthem"], ["hum", "A wedding dance-floor song"],
-    ["hum", "A nursery rhyme"], ["hum", "A video game tune"], ["hum", "A song from the 2000s"], ["hum", "A movie theme with no words"],
-    ["hum", "The last song you listened to"], ["hum", "A song with a famous dance"], ["hum", "Something by Beyoncé"], ["hum", "A song you'd play at a Red Sox game"],
-    ["sing", "Love"], ["sing", "Night"], ["sing", "Baby"], ["sing", "Dance"], ["sing", "Heart"], ["sing", "Girl"], ["sing", "Fire"], ["sing", "Forever"],
-    ["sing", "Home"], ["sing", "Summer"], ["sing", "Boston"], ["sing", "Rain"],
+    ["hum", "A song from a Disney movie", ["Let It Go · Frozen", "Under the Sea · The Little Mermaid", "How Far I'll Go · Moana", "A Whole New World · Aladdin", "We Don't Talk About Bruno · Encanto"]],
+    ["hum", "A Christmas song", ["All I Want for Christmas Is You · Mariah Carey", "Jingle Bell Rock", "Last Christmas · Wham!", "Feliz Navidad · José Feliciano"]],
+    ["hum", "A song by Taylor Swift", ["Shake It Off", "Love Story", "Blank Space", "Cruel Summer", "Anti-Hero"]],
+    ["hum", "A TV show theme", ["I'll Be There for You · Friends", "SpongeBob SquarePants", "The Office", "The Fresh Prince of Bel-Air"]],
+    ["hum", "A song from a musical", ["Defying Gravity · Wicked", "My Shot · Hamilton", "Seasons of Love · Rent", "Mamma Mia · Mamma Mia!"]],
+    ["hum", "A wedding dance-floor song", ["September · Earth, Wind & Fire", "Shout · The Isley Brothers", "Dancing Queen · ABBA", "Cha Cha Slide · DJ Casper"]],
+    ["hum", "A video game tune", ["Super Mario Bros. theme", "Tetris theme", "Mii Channel music", "The Legend of Zelda theme"]],
+    ["hum", "A song from the 2000s", ["Hey Ya! · OutKast", "Mr. Brightside · The Killers", "Toxic · Britney Spears", "Crazy in Love · Beyoncé"]],
+    ["hum", "A movie theme with no words", ["Star Wars", "Jaws", "Hedwig's Theme · Harry Potter", "Jurassic Park", "Mission: Impossible"]],
+    ["hum", "A song with a famous dance", ["Macarena · Los del Río", "Single Ladies · Beyoncé", "Y.M.C.A. · Village People", "Gangnam Style · PSY", "Cha Cha Slide"]],
+    ["hum", "Something by Beyoncé", ["Single Ladies", "Crazy in Love", "Halo", "Cuff It", "Texas Hold 'Em"]],
+    ["hum", "A song you'd hear at Fenway", ["Sweet Caroline · Neil Diamond", "Dirty Water · The Standells", "Shipping Up to Boston · Dropkick Murphys"]],
+    ["hum", "A nursery rhyme", ["Twinkle, Twinkle, Little Star", "Old MacDonald Had a Farm", "Baby Shark", "Row, Row, Row Your Boat"]],
+    ["hum", "A national anthem", ["The Star-Spangled Banner", "O Canada", "La Marseillaise"]],
+    ["hum", "The last song you listened to", null],
+    ["hum", "Happy Birthday, but heartbroken", null],
+    ["sing", "Love", ["Crazy in Love · Beyoncé", "Love Story · Taylor Swift", "Can't Help Falling in Love · Elvis Presley"]],
+    ["sing", "Night", ["Saturday Night · Whigfield", "Night Fever · Bee Gees", "Tonight Tonight · Hot Chelle Rae"]],
+    ["sing", "Baby", ["Baby · Justin Bieber", "...Baby One More Time · Britney Spears", "Ice Ice Baby · Vanilla Ice"]],
+    ["sing", "Dance", ["Dancing Queen · ABBA", "Just Dance · Lady Gaga", "Dance Monkey · Tones and I", "I Wanna Dance with Somebody · Whitney Houston"]],
+    ["sing", "Heart", ["Total Eclipse of the Heart · Bonnie Tyler", "Heart of Glass · Blondie", "Achy Breaky Heart · Billy Ray Cyrus"]],
+    ["sing", "Girl", ["Girls Just Want to Have Fun · Cyndi Lauper", "Material Girl · Madonna", "Girl on Fire · Alicia Keys"]],
+    ["sing", "Fire", ["Firework · Katy Perry", "Set Fire to the Rain · Adele", "Girl on Fire · Alicia Keys"]],
+    ["sing", "Forever", ["Forever Young · Alphaville", "Forever · Chris Brown", "Forever and Always · Taylor Swift"]],
+    ["sing", "Home", ["Home · Phillip Phillips", "Sweet Home Alabama · Lynyrd Skynyrd", "Take Me Home, Country Roads · John Denver"]],
+    ["sing", "Summer", ["Cruel Summer · Taylor Swift", "Summer of '69 · Bryan Adams", "Summertime Sadness · Lana Del Rey"]],
+    ["sing", "Rain", ["Purple Rain · Prince", "Singin' in the Rain", "Set Fire to the Rain · Adele"]],
+    ["sing", "Boston", ["Shipping Up to Boston · Dropkick Murphys", "Boston · Augustana"]],
     ["name", "Pizza toppings"], ["name", "Things in a backpack"], ["name", "Animals in the ocean"], ["name", "Harvard houses"], ["name", "Breakfast foods"],
-    ["name", "Things that are yellow"], ["name", "Superheroes"], ["name", "Board games"], ["name", "Countries in South America"], ["name", "Ice cream flavours"],
-    ["name", "Boston sports teams"], ["name", "Famous duos"], ["name", "Apps on your phone"], ["name", "Things you see on the T"], ["name", "Olympic sports"],
-    ["name", "Cartoon characters"], ["name", "Musical instruments"], ["name", "Excuses for being late"], ["name", "Boy bands"], ["name", "Things you say to a dog"],
-    ["act", "A penguin"], ["act", "Brushing your teeth"], ["act", "Riding a roller coaster"], ["act", "A cat that sees a cucumber"], ["act", "Taking a selfie"],
-    ["act", "A chef on a cooking show"], ["act", "Stepping on a Lego"], ["act", "A robot running out of battery"], ["act", "Parallel parking"], ["act", "Playing air guitar"],
-    ["act", "Walking a very big dog"], ["act", "Opening a gift you don't like"], ["act", "A flamingo"], ["act", "Surfing"], ["act", "A rock star's last song"],
-    ["rhyme", "Cake"], ["rhyme", "Light"], ["rhyme", "Bear"], ["rhyme", "Snow"], ["rhyme", "Phone"], ["rhyme", "Game"], ["rhyme", "Bee"],
-    ["rhyme", "Boat"], ["rhyme", "Mic"], ["rhyme", "Star"], ["rhyme", "Spoon"], ["rhyme", "Drop"],
+    ["name", "Superheroes"], ["name", "Board games"], ["name", "Ice cream flavours"], ["name", "Boston sports teams"], ["name", "Famous duos"],
+    ["name", "Things you see on the T"], ["name", "Boy bands"], ["name", "Ballroom dances"], ["name", "Excuses for being late"], ["name", "Musical instruments"],
+    ["act", "A penguin"], ["act", "Riding a roller coaster"], ["act", "Taking a selfie"], ["act", "Stepping on a Lego"], ["act", "Parallel parking"],
+    ["act", "Playing air guitar"], ["act", "A waltz with an invisible partner"], ["act", "Opening a gift you don't like"], ["act", "A flamingo"], ["act", "A rock star's last song"],
+    ["rhyme", "Cake"], ["rhyme", "Light"], ["rhyme", "Snow"], ["rhyme", "Phone"], ["rhyme", "Star"], ["rhyme", "Mic"], ["rhyme", "Drop"], ["rhyme", "Dance"],
   ];
   function makeDeck() {
-    const d = PROMPTS.map(([kind, text]) => ({ kind, text }));
+    const d = PROMPTS.map(([kind, text, ideas]) => ({ kind, text, ideas: ideas || null }))
+      .concat(SONGS.map(([title, by]) => ({ kind: "song", text: title, by })));
     for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
     return d;
   }
 
   // ---------------------------------------------------------------- the band (Web Audio, no files)
-  let actx = null, muted = false, timer = 0, nextNote = 0, beat = 0, bpm = 120, breakdown = 0, playing = false;
-  const BASS = [55, 55, 65.41, 65.41, 73.42, 73.42, 49, 61.74]; // A, C, D, G-ish walk, one per beat pair
+  let actx = null, muted = false, timer = 0, nextNote = 0, beat = 0, bpm = 120, breakdown = 0;
+  const BASS = [55, 55, 65.41, 65.41, 73.42, 73.42, 49, 61.74];
   function ac() { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); return actx; }
-  function noise(len) { const c = ac(), b = c.createBuffer(1, c.sampleRate * len, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
   let noiseBuf = null;
+  function noise() { if (noiseBuf) return noiseBuf; const c = ac(), b = c.createBuffer(1, c.sampleRate * .3, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return (noiseBuf = b); }
   function hit(type, t) {
     const c = ac(), g = c.createGain(); g.connect(c.destination);
     if (type === "kick") { const o = c.createOscillator(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(40, t + .18);
       g.gain.setValueAtTime(.7, t); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g); o.start(t); o.stop(t + .22); }
-    else if (type === "snare" || type === "hat") { const s = c.createBufferSource(); s.buffer = noiseBuf = noiseBuf || noise(.3); const f = c.createBiquadFilter();
+    else if (type === "snare" || type === "hat") { const s = c.createBufferSource(), f = c.createBiquadFilter(); s.buffer = noise();
       f.type = type === "hat" ? "highpass" : "bandpass"; f.frequency.value = type === "hat" ? 7000 : 1800; const len = type === "hat" ? .04 : .14;
-      g.gain.setValueAtTime(type === "hat" ? .12 : .35, t); g.gain.exponentialRampToValueAtTime(.001, t + len); s.connect(f).connect(g); s.start(t); s.stop(t + len); }
+      g.gain.setValueAtTime(type === "hat" ? .1 : .32, t); g.gain.exponentialRampToValueAtTime(.001, t + len); s.connect(f).connect(g); s.start(t); s.stop(t + len); }
     else { const o = c.createOscillator(), f = c.createBiquadFilter(); o.type = "square"; o.frequency.value = type; f.type = "lowpass"; f.frequency.value = 600;
       g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .2); o.connect(f).connect(g); o.start(t); o.stop(t + .2); }
   }
   function schedule() {
     const c = ac(), eighth = 60 / bpm / 2;
     while (nextNote < c.currentTime + .12) {
-      const step8 = beat % 8, bar = Math.floor(beat / 8);
-      if (step8 === 0 && breakdown <= 0 && Math.random() < .1) breakdown = 4; // fake-out: the beat drops away for half a bar
+      const s8 = beat % 8, bar = Math.floor(beat / 8);
+      if (s8 === 0 && breakdown <= 0 && Math.random() < .1) breakdown = 4; // fake-out: the beat drops away for half a bar
       if (!muted) {
         const quiet = breakdown > 0;
-        if (!quiet && (step8 === 0 || step8 === 4)) hit("kick", nextNote);
-        if (!quiet && (step8 === 2 || step8 === 6)) hit("snare", nextNote);
+        if (!quiet && (s8 === 0 || s8 === 4)) hit("kick", nextNote);
+        if (!quiet && (s8 === 2 || s8 === 6)) hit("snare", nextNote);
         hit("hat", nextNote);
-        if (!quiet && step8 % 2 === 0) hit(BASS[(bar * 4 + step8 / 2) % BASS.length] * (step8 === 6 ? 2 : 1), nextNote);
+        if (!quiet && s8 % 2 === 0) hit(BASS[(bar * 4 + s8 / 2) % BASS.length] * (s8 === 6 ? 2 : 1), nextNote);
       }
       if (breakdown > 0) breakdown--;
       nextNote += eighth; beat++;
     }
   }
   function startBand(round) {
-    try { const c = ac(); c.resume(); bpm = Math.min(RULES.bpm.max, RULES.bpm.start + RULES.bpm.step * (round - 1)); beat = 0; breakdown = 0; nextNote = c.currentTime + .05;
-      clearInterval(timer); timer = setInterval(schedule, 25); playing = true; } catch (e) {}
+    try { const c = ac(); c.resume(); bpm = Math.min(RULES.bpm.max, RULES.bpm.start + RULES.bpm.step * (round - 1)); beat = 0; breakdown = 0;
+      nextNote = c.currentTime + .05; clearInterval(timer); timer = setInterval(schedule, 25); } catch (e) {}
   }
   function stopBand(scratch) {
-    clearInterval(timer); playing = false;
+    clearInterval(timer);
     if (!scratch || muted) return;
     try { const c = ac(), t = c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
-      s.buffer = noiseBuf = noiseBuf || noise(.3); s.playbackRate.setValueAtTime(2, t); s.playbackRate.linearRampToValueAtTime(.3, t + .35);
+      s.buffer = noise(); s.playbackRate.setValueAtTime(2, t); s.playbackRate.linearRampToValueAtTime(.3, t + .35);
       f.type = "bandpass"; f.frequency.value = 1200; g.gain.setValueAtTime(.6, t); g.gain.exponentialRampToValueAtTime(.001, t + .4);
       s.connect(f).connect(g).connect(c.destination); s.start(t); s.stop(t + .4);
       const o = c.createOscillator(), g2 = c.createGain(); o.frequency.setValueAtTime(90, t + .3); o.frequency.exponentialRampToValueAtTime(30, t + 1.1);
@@ -180,80 +228,159 @@
     } catch (e) {}
   }
 
+  // ---------------------------------------------------------------- the mirror ball
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let ballSpin = 0, ballFast = false, ballFrame = 0;
+  function drawBall() {
+    const cv = document.getElementById("ball"); if (!cv) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2), S = 132;
+    if (cv.width !== S * dpr) { cv.width = S * dpr; cv.height = S * dpr; }
+    const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, S, S);
+    const cx = S / 2, cy = S / 2, r = 50;
+    // glow
+    const glow = c.createRadialGradient(cx, cy, r * .6, cx, cy, r * 1.3); glow.addColorStop(0, "rgba(245,226,166,.18)"); glow.addColorStop(1, "rgba(245,226,166,0)");
+    c.fillStyle = glow; c.fillRect(0, 0, S, S);
+    c.save(); c.beginPath(); c.arc(cx, cy, r, 0, 6.283); c.clip();
+    c.fillStyle = "#1a2050"; c.fillRect(cx - r, cy - r, r * 2, r * 2);
+    const rows = 12, cols = 18;
+    for (let i = 0; i < rows; i++) {
+      const lat0 = -Math.PI / 2 + (i / rows) * Math.PI, lat1 = lat0 + Math.PI / rows;
+      for (let j = 0; j < cols; j++) {
+        const lon0 = (j / cols) * 2 * Math.PI + ballSpin, lon1 = lon0 + (2 * Math.PI) / cols;
+        const mid = (lon0 + lon1) / 2; if (Math.cos(mid) < 0) continue; // back side
+        const p = (lat, lon) => [cx + r * Math.cos(lat) * Math.sin(lon), cy + r * Math.sin(lat)];
+        const a = p(lat0, lon0), b = p(lat0, lon1), d = p(lat1, lon1), e = p(lat1, lon0);
+        const facing = Math.cos(mid) * Math.cos((lat0 + lat1) / 2);
+        const tw = (Math.sin(i * 12.9898 + j * 78.233 + ballSpin * 6) * 43758.5453) % 1;
+        const lit = Math.max(0, Math.min(1, facing * .75 + Math.abs(tw) * .45 - .15));
+        const tone = Math.round(70 + lit * 185);
+        c.fillStyle = `rgb(${tone},${Math.round(tone * .93)},${Math.round(tone * .78)})`;
+        c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineTo(e[0], e[1]); c.closePath(); c.fill();
+        c.strokeStyle = "rgba(7,11,36,.55)"; c.lineWidth = .7; c.stroke();
+      }
+    }
+    const shade = c.createRadialGradient(cx - r * .35, cy - r * .4, r * .1, cx, cy, r); shade.addColorStop(0, "rgba(255,255,255,.18)"); shade.addColorStop(1, "rgba(7,11,36,.55)");
+    c.fillStyle = shade; c.fillRect(cx - r, cy - r, r * 2, r * 2); c.restore();
+    // sparkles
+    c.strokeStyle = "rgba(245,226,166,.9)"; c.lineWidth = 1.2;
+    for (let k = 0; k < 4; k++) {
+      const ang = ballSpin * 2 + k * 1.7, rr = r + 6 + (k % 2) * 6, s = 3 + 3 * Math.abs(Math.sin(ballSpin * 5 + k));
+      const x = cx + Math.cos(ang) * rr, y = cy + Math.sin(ang) * rr * .9;
+      c.beginPath(); c.moveTo(x - s, y); c.lineTo(x + s, y); c.moveTo(x, y - s); c.lineTo(x, y + s); c.stroke();
+    }
+  }
+  function ballLoop() { ballSpin += ballFast ? .012 : .003; drawBall(); ballFrame = requestAnimationFrame(ballLoop); }
+  function startBall() { cancelAnimationFrame(ballFrame); if (reduce) drawBall(); else ballLoop(); }
+
+  // ---------------------------------------------------------------- sequins
+  function sequins() {
+    if (reduce) return;
+    const cv = document.getElementById("sequins"), c = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const bits = Array.from({ length: 90 }, () => ({ x: innerWidth / 2, y: innerHeight * .3, vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 2,
+      r: 2 + Math.random() * 3, spin: Math.random() * 6, hue: Math.random() < .8 ? "gold" : "rose" }));
+    let t = 0;
+    (function frame() {
+      c.clearRect(0, 0, innerWidth, innerHeight); t++;
+      for (const b of bits) {
+        b.vy += .22; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.spin += .2;
+        const w = Math.abs(Math.cos(b.spin)) * b.r;
+        c.fillStyle = b.hue === "gold" ? (Math.cos(b.spin) > 0 ? "#f5e2a6" : "#b8913a") : "#e0577f";
+        c.beginPath(); c.ellipse(b.x, b.y, w + .5, b.r, 0, 0, 6.283); c.fill();
+      }
+      if (t < 150) requestAnimationFrame(frame); else c.clearRect(0, 0, innerWidth, innerHeight);
+    })();
+  }
+
   // ---------------------------------------------------------------- game state
   let phase = "setup", names = ["", "", ""], players = [], holder = 0, round = 1, prompt = null, passes = 0, loser = null, error = "";
-  let deck = [], cutAt = 0, cutTimer = 0, wake = null;
+  let deck = [], cutTimer = 0, ideaTimer = 0;
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const draw = () => { if (!deck.length) deck = makeDeck(); return deck.pop(); };
   const nextAlive = (from) => { for (let s = 1; s <= players.length; s++) { const i = (from + s) % players.length; if (players[i].lives > 0) return i; } return from; };
-  const stars = (n) => "★".repeat(Math.max(0, n)) + "☆".repeat(Math.max(0, RULES.lives - n));
-  const standings = () => '<ul class="standings">' + players.map((p, i) =>
-    `<li class="${p.lives === 0 ? "out" : ""} ${i === holder && phase !== "winner" ? "has" : ""}"><span>${esc(p.name)}</span><span class="stars" aria-label="${p.lives} lives">${stars(p.lives)}</span></li>`).join("") + "</ul>";
+  const board = () => '<ul class="board">' + players.map((p, i) =>
+    `<li class="${p.lives === 0 ? "out" : ""} ${i === holder && phase !== "winner" ? "has" : ""}"><span class="who">${esc(p.name)}</span>
+      <span class="pips" aria-label="${p.lives} of ${RULES.lives} stars">${Array.from({ length: RULES.lives }, (_, k) => `<i class="${k < p.lives ? "on" : ""}"></i>`).join("")}</span></li>`).join("") + "</ul>";
+  const ball = '<div class="ball-wrap" aria-hidden="true"><canvas id="ball"></canvas></div>';
+
+  function rotateIdeas(list) {
+    clearInterval(ideaTimer);
+    const el = $("ideaText"); if (!el || !list) return;
+    let i = Math.floor(Math.random() * list.length); el.textContent = list[i];
+    ideaTimer = setInterval(() => {
+      el.classList.add("fade");
+      setTimeout(() => { i = (i + 1) % list.length; el.textContent = list[i]; el.classList.remove("fade"); }, 350);
+    }, 2600);
+  }
 
   function render() {
-    const s = $("screen"), app = $("app");
-    app.classList.toggle("live", phase === "live");
-    $("roundTag").textContent = phase === "setup" ? "3–12 players · one phone" : phase === "winner" ? "Encore" : "Round " + round;
+    const s = $("screen");
+    clearInterval(ideaTimer);
+    $("roundTag").textContent = phase === "setup" ? "3–12 players · one phone" : phase === "winner" ? "The final" : "Round " + round;
+    ballFast = phase === "live";
     if (phase === "setup") {
       s.className = "screen";
-      s.innerHTML = `<h2>Who's on stage?</h2>
-        <p class="muted">Sit in a circle and type names in seating order. The mic goes around to the left.</p>
-        <div class="names">${names.map((n, i) => `<div class="name-row"><input id="name${i}" value="${esc(n)}" placeholder="Player ${i + 1}" maxlength="18" aria-label="Player ${i + 1} name">${names.length > RULES.minPlayers ? `<button type="button" class="remove" data-rm="${i}" aria-label="Remove player ${i + 1}">×</button>` : ""}</div>`).join("")}</div>
-        ${names.length < RULES.maxPlayers ? '<button type="button" class="btn ghost" id="add">+ Add a player</button>' : ""}
+      s.innerHTML = `${ball}<h2 style="text-align:center">Tonight's <em>dancers</em></h2>
+        <p class="muted" style="text-align:center">Sit in a circle and enter names in seating order. The mic travels to the left.</p>
+        <div class="names">${names.map((n, i) => `<div class="name-row"><span class="n">${i + 1}</span><input id="name${i}" value="${esc(n)}" placeholder="Name" maxlength="18" aria-label="Player ${i + 1} name">${names.length > RULES.minPlayers ? `<button type="button" class="remove" data-rm="${i}" aria-label="Remove player ${i + 1}">×</button>` : "<span></span>"}</div>`).join("")}</div>
+        ${names.length < RULES.maxPlayers ? '<button type="button" class="btn text" id="add">+ Add a dancer</button>' : ""}
         ${error ? `<p class="error">${esc(error)}</p>` : ""}
         <button type="button" class="btn" id="startGame">Start the show</button>
-        <p class="rules"><b>How it works:</b> whoever holds the phone does the prompt (hum, sing, name three, act, rhyme). When the group says it counts, tap <b>Pass the mic</b> and hand it left. The music cuts out at a random moment, sooner every round. Holding the mic when it stops costs you a star. Lose three and you're out. Last one standing wins. Everyone gets one skip.</p>`;
+        <p class="rules"><b>How it works.</b> Whoever holds the phone does the card: hum a named song, hum or sing to a theme, name three, act, or rhyme. When the room says it counts, tap <b>Pass the mic</b> and hand it left. The music stops at a random moment, sooner every round. Holding the mic when it stops costs you a star. Lose all three and you leave the floor. Last dancer standing takes the mirror ball. Everyone gets one skip.</p>`;
       s.querySelectorAll("input").forEach((inp, i) => inp.addEventListener("input", () => { names[i] = inp.value; }));
       s.querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => { names.splice(+b.dataset.rm, 1); render(); });
       $("add") && ($("add").onclick = () => { names.push(""); render(); $("name" + (names.length - 1))?.focus(); });
       $("startGame").onclick = startGame;
     } else if (phase === "ready") {
       s.className = "screen center";
-      s.innerHTML = `<div class="mic" aria-hidden="true">🎤</div><p class="muted">Round ${round}${round > 1 ? " · the songs get shorter" : ""}</p>
-        <h2>${esc(players[holder].name)} has the mic</h2>${standings()}
-        <button type="button" class="btn" id="go">Drop the beat</button>`;
+      s.innerHTML = `${ball}<span class="label">Round ${round}${round > 1 ? " · shorter songs, faster beat" : ""}</span>
+        <h2>The floor is yours, <em>${esc(players[holder].name)}</em></h2>${board()}
+        <button type="button" class="btn" id="go">Cue the music</button>`;
       $("go").onclick = goLive;
     } else if (phase === "live") {
       s.className = "screen center";
       const k = KINDS[prompt.kind], left = players[holder].skips;
-      s.innerHTML = `<div class="mic" aria-hidden="true">🎤</div><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="holder">${esc(players[holder].name)}</p>
-        <div class="card k-${prompt.kind}"><p class="kind">${k.label}</p><p class="prompt">${esc(prompt.text)}</p><p class="how">${k.how}</p></div>
-        <button type="button" class="btn pass" id="pass">Pass the mic →</button>
-        <button type="button" class="btn ghost" id="skip" ${left <= 0 ? "disabled" : ""}>Skip this one (${left} left)</button>
-        <p class="muted">Passes this round: ${passes}</p>`;
+      const body = prompt.kind === "song" ? `${esc(prompt.text)}<small>${esc(prompt.by)}</small>` : esc(prompt.text);
+      s.innerHTML = `${ball}<div class="now"><span class="label">Now holding the mic</span><p class="dancer">${esc(players[holder].name)}</p></div>
+        <div class="card ${k.secret ? "secret" : ""}"><p class="kind label">${k.label}</p><p class="prompt">${body}</p><p class="how">${k.how}</p>
+          ${prompt.ideas ? `<p class="idea">Need an idea?<br><span id="ideaText"></span></p>` : ""}</div>
+        <button type="button" class="btn pass" id="pass">Pass the mic</button>
+        <button type="button" class="btn text" id="skip" ${left <= 0 ? "disabled" : ""}>Skip this card · ${left} left</button>
+        <p class="count">Passes this round · ${passes}</p>`;
       $("pass").onclick = pass; $("skip").onclick = skip;
+      rotateIdeas(prompt.ideas);
     } else if (phase === "drop") {
       s.className = "screen center";
       const alive = players.filter((p) => p.lives > 0).length;
-      s.innerHTML = `<p class="drop-word">MIC<br>DROP!</p><p class="loser">${esc(loser.name)} ${loser.out ? "is out!" : "loses a star."}</p>${standings()}
-        <button type="button" class="btn" id="next">${alive <= 1 ? "Crown the winner" : "Next round"}</button>`;
+      s.innerHTML = `${ball}<span class="label">The music stopped</span><p class="drop-line">Mic drop.</p>
+        <p class="verdict"><b>${esc(loser.name)}</b> ${loser.out ? "leaves the floor." : "loses a star."}</p>${board()}
+        <button type="button" class="btn" id="next">${alive <= 1 ? "Crown the champion" : "Next round"}</button>`;
       $("next").onclick = nextRound;
     } else {
       s.className = "screen center";
       const champ = players.find((p) => p.lives > 0), most = [...players].sort((a, b) => b.passes - a.passes)[0];
-      s.innerHTML = `<div class="mic" aria-hidden="true">👑</div><p class="muted">After ${round} rounds</p><h2>${esc(champ ? champ.name : "Nobody")} wins!</h2>
-        <p class="muted">Fastest hands: ${esc(most.name)}, with ${most.passes} passes</p>${standings()}
-        <button type="button" class="btn" id="again">Play again</button>`;
+      s.innerHTML = `${ball}<span class="label">After ${round} rounds</span><h2><em>${esc(champ ? champ.name : "Nobody")}</em> takes the mirror ball</h2>
+        <p class="muted">Fastest hands: ${esc(most.name)}, with ${most.passes} passes</p>${board()}
+        <button type="button" class="btn" id="again">Dance again</button>`;
       $("again").onclick = () => { names = players.map((p) => p.name); phase = "setup"; render(); };
     }
+    startBall();
   }
 
   function startGame() {
     const clean = names.map((n) => n.trim()).filter(Boolean);
-    if (clean.length < RULES.minPlayers) { error = `Add at least ${RULES.minPlayers} players.`; return render(); }
-    if (new Set(clean.map((n) => n.toLowerCase())).size !== clean.length) { error = "Two players have the same name. Add an initial to one."; return render(); }
+    if (clean.length < RULES.minPlayers) { error = `Add at least ${RULES.minPlayers} dancers.`; return render(); }
+    if (new Set(clean.map((n) => n.toLowerCase())).size !== clean.length) { error = "Two dancers have the same name. Add an initial to one."; return render(); }
     error = ""; deck = makeDeck();
     players = clean.map((name) => ({ name, lives: RULES.lives, skips: RULES.skips, passes: 0 }));
     holder = Math.floor(Math.random() * players.length); round = 1; phase = "ready"; render();
-    try { navigator.wakeLock?.request("screen").then((w) => { wake = w; }).catch(() => {}); } catch (e) {}
+    try { navigator.wakeLock?.request("screen").catch(() => {}); } catch (e) {}
   }
   function goLive() {
     passes = 0; loser = null; prompt = draw(); phase = "live";
     startBand(round);
-    cutAt = performance.now() + songLength(round) * 1000;
-    clearTimeout(cutTimer); cutTimer = setTimeout(drop, cutAt - performance.now());
+    clearTimeout(cutTimer); cutTimer = setTimeout(drop, songLength(round) * 1000);
     render();
   }
   function pass() { players[holder].passes++; holder = nextAlive(holder); passes++; prompt = draw(); render(); }
@@ -263,11 +390,10 @@
     stopBand(true);
     players[holder].lives--; loser = { name: players[holder].name, out: players[holder].lives === 0 };
     try { navigator.vibrate?.([250, 80, 250]); } catch (e) {}
-    const f = $("flash"); f.classList.remove("on"); void f.offsetWidth; f.classList.add("on");
-    phase = "drop"; render();
+    phase = "drop"; render(); sequins();
   }
   function nextRound() {
-    if (players.filter((p) => p.lives > 0).length <= 1) { phase = "winner"; return render(); }
+    if (players.filter((p) => p.lives > 0).length <= 1) { phase = "winner"; render(); sequins(); return; }
     holder = nextAlive(holder); round++; phase = "ready"; render();
   }
 

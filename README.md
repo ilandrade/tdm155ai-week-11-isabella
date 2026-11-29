@@ -17,7 +17,7 @@ Each game is its own standalone site in `sites/<game>/`: `game.html` is the page
 | Route | What it does | File to edit |
 | --- | --- | --- |
 | [Crimson Dash](https://claude.ai/artifact/8XueyKr8tnz7cmNUxN6Pz3) | **Solo** runner from Harvard Yard to Boston Common: dodge tour groups, scooters and buses, grab coffee, finish missions to raise your multiplier. Keyboard or swipe. | `sites/crimson-dash/game.html` |
-| [Mic Drop](https://claude.ai/artifact/Fg17kTtPgJQ7CpC1cRbM9j) | **Group** party game, 3–12 players, one phone: do the prompt, pass the mic, and don't be holding it when the music cuts out. | `sites/mic-drop/game.html` |
+| [Mic Drop](https://claude.ai/artifact/Fg17kTtPgJQ7CpC1cRbM9j) | **Group** party game, 3–12 players, one phone, ballroom-show style: hum a real song, sing, name three, act or rhyme, pass the mic, and don't be holding it when the music stops. | `sites/mic-drop/game.html` |
 
 ## Run it
 

@@ -27,7 +27,14 @@ Every row of obstacles has at least one lane you can run straight through, so th
 
 [Play Mic Drop](https://claude.ai/artifact/Fg17kTtPgJQ7CpC1cRbM9j) · source in `sites/mic-drop/`
 
-A party game for 3 to 12 people and one phone. It's musical chairs crossed with karaoke. The phone is the mic, and a beat plays while it goes around the circle. Whoever holds it does the prompt on screen: hum a song until someone guesses it, sing a line with a given word in it, name three things, act something out, or say three rhymes. When the group agrees it counts, they tap Pass and hand it left. At a random moment the record scratches and the music stops. Whoever is holding the mic loses a star. Lose three and you're out, and the last player standing wins.
+A party game for 3 to 12 people and one phone, styled like a ballroom dance show: midnight blue and gold, a spinning mirror ball, judges' scorecards for the standings, and a burst of sequins when someone gets caught. It's musical chairs crossed with karaoke. The phone is the mic, and a beat plays while it goes around the circle. Whoever holds it does the card on screen:
+
+- **Hum this:** a real song (52 of them, from "Dancing Queen" and "Boogie Wonderland" to "Espresso" and "Sweet Caroline"). Only the holder sees the title and hums it until someone names it.
+- **Hum it:** a theme, like "a song from a Disney movie" or "a song you'd hear at Fenway". Real examples rotate under the card ("Let It Go", "Under the Sea", ...) for anyone who's stuck.
+- **Sing it:** sing a line with a given word in it, with rotating real examples ("Girl on Fire", "Material Girl", ...).
+- **Name three, act it, rhyme.**
+
+When the group agrees it counts, they tap Pass and hand it left. At a random moment the record scratches and the music stops. Whoever is holding the mic loses a star. Lose three and you leave the floor. The last player standing takes the mirror ball.
 
 - **Timer with hidden information ([06](/elements/mechanics/cards/06-timer-and-countdown), [14](/elements/mechanics/cards/14-hidden-information)):** the song is the timer, and nobody knows how long it is. The beat sometimes drops out for half a bar and comes back, so everyone panics without knowing if it's really over.
 - **Escalation ([11](/elements/mechanics/cards/11-escalation)):** every round the song gets shorter and the beat gets faster.
@@ -40,4 +47,4 @@ The music is made in the browser (drums and a bass line from the Web Audio API),
 
 ## Remaking them
 
-Each game is one HTML file, `sites/<game>/game.html`. The rules are at the top of its script: speeds, the route and its obstacles, and the missions for Crimson Dash; lives, skips, song lengths, tempo, and every prompt for Mic Drop. After changing one, run `sites/build.sh` to rebuild the standalone `index.html`.
+Each game is one HTML file, `sites/<game>/game.html`. The rules are at the top of its script: speeds, the route and its obstacles, and the missions for Crimson Dash; lives, skips, song lengths, tempo, the song list, and every prompt with its examples for Mic Drop. After changing one, run `sites/build.sh` to rebuild the standalone `index.html`.
