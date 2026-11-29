@@ -34,7 +34,7 @@ A party game for 3 to 12 people and one phone, styled like a ballroom dance show
 - **Sing it:** sing a line with a given word in it, with rotating real examples ("Girl on Fire", "Material Girl", ...).
 - **Name three, act it, rhyme.**
 
-When the group agrees it counts, they tap Pass and hand it left. At a random moment the record scratches and the music stops. Whoever is holding the mic loses a star. Lose three and you leave the floor. The last player standing takes the mirror ball.
+When the group agrees it counts, they tap Pass and hand it left. At a random moment the record scratches and the music stops. Whoever is holding the mic loses a star. Lose three and you're out. The last player standing takes the mirror ball.
 
 - **Timer with hidden information ([06](/elements/mechanics/cards/06-timer-and-countdown), [14](/elements/mechanics/cards/14-hidden-information)):** the song is the timer, and nobody knows how long it is. The beat sometimes drops out for half a bar and comes back, so everyone panics without knowing if it's really over.
 - **Escalation ([11](/elements/mechanics/cards/11-escalation)):** every round the song gets shorter and the beat gets faster.

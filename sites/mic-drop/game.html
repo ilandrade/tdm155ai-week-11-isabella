@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Jost:wght@400;500;600&display=swap">
 <style>
-  /* Layout: a ballroom at night on one phone screen. A mirror ball hangs at the top, the dancer's name below it in a big italic serif,
+  /* Layout: a ballroom at night on one phone screen. A mirror ball hangs at the top, the player's name below it in a big italic serif,
      the prompt on a gold-framed judge's card, one gold button at thumb height. Standings are a row of judges' paddles. */
   :root {
     --midnight: #070b24;   /* the ballroom floor with the lights down */
@@ -91,7 +91,7 @@
   /* screens stagger in */
   .enter > * { animation: up .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 75ms); }
   @keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  /* a new card is dealt; the next dancer's name comes into focus */
+  /* a new card is dealt; the next player's name comes into focus */
   .deal { animation: deal .5s cubic-bezier(.2, .8, .2, 1) both; }
   @keyframes deal { from { opacity: 0; transform: perspective(800px) rotateY(-75deg) translateX(-24px); } to { opacity: 1; transform: none; } }
   .dancer.swap { animation: swap .45s ease-out both; }
@@ -110,7 +110,7 @@
   .curtain .msg { position: relative; display: grid; gap: 8px; text-align: center; transition: opacity .35s ease, transform .6s ease; animation: up .6s ease-out both; }
   .curtain.open .msg { opacity: 0; transform: scale(1.15); }
   .curtain .msg strong { font-family: var(--display); font-style: italic; font-weight: 700; font-size: clamp(52px, 15vw, 84px); line-height: 1; color: var(--gold-hi); text-shadow: 0 0 34px rgba(245, 226, 166, .35); }
-  /* the 5, 6, 7, 8 count-in */
+  /* the 3, 2, 1 countdown */
   .countin { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; pointer-events: none; background: radial-gradient(circle at 50% 45%, rgba(28, 39, 102, .55), rgba(7, 11, 36, .8)); }
   .countin b { font-family: var(--display); font-style: italic; font-weight: 700; font-size: clamp(130px, 42vw, 230px); line-height: 1; color: var(--gold-hi); text-shadow: 0 0 44px rgba(245, 226, 166, .45); animation: count .45s cubic-bezier(.2, 1.5, .4, 1) both; }
   .countin b.go { color: var(--rose); text-shadow: 0 0 44px rgba(224, 87, 127, .5); }
@@ -354,13 +354,13 @@
     ballFast = phase === "live";
     if (phase === "setup") {
       s.className = "screen";
-      s.innerHTML = `${ball}<h2 style="text-align:center">Tonight's <em>dancers</em></h2>
+      s.innerHTML = `${ball}<h2 style="text-align:center">Tonight's <em>players</em></h2>
         <p class="muted" style="text-align:center">Sit in a circle and enter names in seating order. The mic travels to the left.</p>
         <div class="names">${names.map((n, i) => `<div class="name-row"><span class="n">${i + 1}</span><input id="name${i}" value="${esc(n)}" placeholder="Name" maxlength="18" aria-label="Player ${i + 1} name">${names.length > RULES.minPlayers ? `<button type="button" class="remove" data-rm="${i}" aria-label="Remove player ${i + 1}">×</button>` : "<span></span>"}</div>`).join("")}</div>
-        ${names.length < RULES.maxPlayers ? '<button type="button" class="btn text" id="add">+ Add a dancer</button>' : ""}
+        ${names.length < RULES.maxPlayers ? '<button type="button" class="btn text" id="add">+ Add a player</button>' : ""}
         ${error ? `<p class="error">${esc(error)}</p>` : ""}
         <button type="button" class="btn" id="startGame">Start the show</button>
-        <p class="rules"><b>How it works.</b> Whoever holds the phone does the card: hum a named song, hum or sing to a theme, name three, act, or rhyme. When the room says it counts, tap <b>Pass the mic</b> and hand it left. The music stops at a random moment, sooner every round. Holding the mic when it stops costs you a star. Lose all three and you leave the floor. Last dancer standing takes the mirror ball. Everyone gets one skip.</p>`;
+        <p class="rules"><b>How it works.</b> Whoever holds the phone does the card: hum a named song, hum or sing to a theme, name three, act, or rhyme. When the room says it counts, tap <b>Pass the mic</b> and hand it left. The music stops at a random moment, sooner every round. Holding the mic when it stops costs you a star. Lose all three and you're out. Last player standing takes the mirror ball. Everyone gets one skip.</p>`;
       s.querySelectorAll("input").forEach((inp, i) => inp.addEventListener("input", () => { names[i] = inp.value; }));
       s.querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => { names.splice(+b.dataset.rm, 1); render(); });
       $("add") && ($("add").onclick = () => { names.push(""); render(); $("name" + (names.length - 1))?.focus(); });
@@ -368,7 +368,7 @@
     } else if (phase === "ready") {
       s.className = "screen center";
       s.innerHTML = `${ball}<span class="label">Round ${round}${round > 1 ? " · shorter songs, faster beat" : ""}</span>
-        <h2>The floor is yours, <em>${esc(players[holder].name)}</em></h2>${board()}
+        <h2>The mic is yours, <em>${esc(players[holder].name)}</em></h2>${board()}
         <button type="button" class="btn" id="go">Cue the music</button>`;
       $("go").onclick = goLive;
     } else if (phase === "live") {
@@ -387,7 +387,7 @@
       s.className = "screen center";
       const alive = players.filter((p) => p.lives > 0).length;
       s.innerHTML = `${ball}<span class="label">The music stopped</span><p class="drop-line">Mic drop.</p>
-        <p class="verdict"><b>${esc(loser.name)}</b> ${loser.out ? "leaves the floor." : "loses a star."}</p>${board()}
+        <p class="verdict"><b>${esc(loser.name)}</b> ${loser.out ? "is out." : "loses a star."}</p>${board()}
         <button type="button" class="btn" id="next">${alive <= 1 ? "Crown the champion" : "Next round"}</button>`;
       $("next").onclick = nextRound;
     } else {
@@ -424,7 +424,7 @@
     if (reduce) return then();
     const el = document.createElement("div"); el.className = "countin"; document.body.appendChild(el);
     const beatMs = 60000 / Math.min(RULES.bpm.max, RULES.bpm.start + RULES.bpm.step * (round - 1));
-    ["5", "6", "7", "8!"].forEach((n, i) => setTimeout(() => {
+    ["3", "2", "1", "Go!"].forEach((n, i) => setTimeout(() => {
       el.innerHTML = `<b class="${i === 3 ? "go" : ""}">${n}</b>`; tone(i === 3 ? 1568 : 1046.5, 0, .08, "square", .08);
     }, i * beatMs));
     setTimeout(() => { el.remove(); then(); }, 4 * beatMs);
@@ -473,8 +473,8 @@
 
   function startGame() {
     const clean = names.map((n) => n.trim()).filter(Boolean);
-    if (clean.length < RULES.minPlayers) { error = `Add at least ${RULES.minPlayers} dancers.`; return render(); }
-    if (new Set(clean.map((n) => n.toLowerCase())).size !== clean.length) { error = "Two dancers have the same name. Add an initial to one."; return render(); }
+    if (clean.length < RULES.minPlayers) { error = `Add at least ${RULES.minPlayers} players.`; return render(); }
+    if (new Set(clean.map((n) => n.toLowerCase())).size !== clean.length) { error = "Two players have the same name. Add an initial to one."; return render(); }
     error = ""; deck = makeDeck();
     players = clean.map((name) => ({ name, lives: RULES.lives, skips: RULES.skips, passes: 0 }));
     holder = Math.floor(Math.random() * players.length); round = 1; phase = "ready";
