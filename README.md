@@ -8,16 +8,16 @@ My own work for TDM 155AI week 11 (games, class of 2026-11-18), built on the cla
 
 - `/my-work`: what I did in class on November 18, step by step.
 - `/my-work/01-game-mechanics-breakdown`: Subway Surfers, Mario Kart, Uno, and Just Dance broken into the class's mechanic cards, with a comparison table.
-- `/my-work/02-my-two-games`: how Lane Dash and Hot Potato Hum work, and the mechanics each one is built from.
+- `/my-work/02-my-two-games`: how Crimson Dash and Mic Drop work, and the mechanics each one is built from.
 
 ## My games
 
-All of them are in `nextjs/app/my-games/`, starting at `/my-games`. Each one is listed in `nextjs/app/my-games/games.js`.
+Each game is its own standalone site in `sites/<game>/`: `game.html` is the page, and `sites/build.sh` wraps it into an `index.html` you can open directly (and copies it to `nextjs/public/sites/`, so the class app serves it too). The published links below work for anyone they're shared with. `/my-games` in the class app lists them, from `nextjs/app/my-games/games.js`.
 
 | Route | What it does | File to edit |
 | --- | --- | --- |
-| `/my-games/lane-dash` | **Lane Dash** (solo): a three-lane runner. Jump, slide and switch lanes as it speeds up. Missions raise your multiplier. Keyboard or swipe. | `lane-dash/rules.js` |
-| `/my-games/hot-potato-hum` | **Hot Potato Hum** (group, 3–12 players, one phone): do the prompt, pass the phone, and don't be holding it when the hidden fuse runs out. | `hot-potato-hum/rules.js` |
+| [Crimson Dash](https://claude.ai/artifact/8XueyKr8tnz7cmNUxN6Pz3) | **Solo** runner from Harvard Yard to Boston Common: dodge tour groups, scooters and buses, grab coffee, finish missions to raise your multiplier. Keyboard or swipe. | `sites/crimson-dash/game.html` |
+| [Mic Drop](https://claude.ai/artifact/Fg17kTtPgJQ7CpC1cRbM9j) | **Group** party game, 3–12 players, one phone: do the prompt, pass the mic, and don't be holding it when the music cuts out. | `sites/mic-drop/game.html` |
 
 ## Run it
 

@@ -15,19 +15,22 @@ export default function MyGames() {
         <header className="game-heading">
           <p className="eyebrow">Games · my own set</p>
           <h1>My games</h1>
-          <p className="lede">Two games I built this week: one to play on your own, and one for a group with a single phone.</p>
+          <p className="lede">Two games I built this week, each its own site: one to play on your own, and one for a group with a single phone.</p>
         </header>
         {MY_GAMES.length ? (
           <ul className="my-game-list">
             {MY_GAMES.map((g) => (
               <li key={g.slug}>
                 <p className="eyebrow">{g.kind}</p>
-                <h2><Link href={`/my-games/${g.slug}`}>{g.title}</Link></h2>
+                <h2><a href={g.siteUrl} target="_blank" rel="noreferrer">{g.title}</a></h2>
                 <p>{g.title} is {g.detail}</p>
                 <p className="my-game-credits">Built from: {g.inspiredBy.map((c, i) => (
                   <span key={c.href + c.title}>{i ? ", " : ""}<Link href={c.href}>{c.title}</Link></span>
                 ))}</p>
-                <Link className="game-button" href={`/my-games/${g.slug}`}>Play {g.title}</Link>
+                <div className="my-game-actions">
+                  <a className="game-button" href={g.siteUrl} target="_blank" rel="noreferrer">Play {g.title}</a>
+                  <a className="game-button quiet" href={`/sites/${g.slug}/index.html`}>Open the local copy</a>
+                </div>
               </li>
             ))}
           </ul>

@@ -1,35 +1,39 @@
-// My week 11 games. One entry per game, with its folder in app/my-games/<slug>/.
-// inspiredBy credits the class games or mechanic cards it builds on (title, href, note).
+// My week 11 games. Each one is its own standalone site in sites/<slug>/ at the repo root
+// (game.html is the page, build.sh wraps it as index.html and copies it to public/sites/<slug>/).
+// siteUrl is the published copy anyone can play from a link. inspiredBy credits the mechanic cards it builds on.
 const card = (n, slug, title, note) => ({ title: `${n} ${title}`, href: `/elements/mechanics/cards/${n}-${slug}`, note });
 
 export const MY_GAMES = [
   {
-    slug: "lane-dash",
-    title: "Lane Dash",
+    slug: "crimson-dash",
+    title: "Crimson Dash",
     kind: "Solo",
-    detail: "a solo three-lane runner. Jump, slide and switch lanes as the track speeds up, and finish missions to raise your multiplier.",
+    detail: "a solo runner. You're late for your 9am: sprint from Harvard Yard through the Square, over the Charles and down Comm Ave to Boston Common, dodging tour groups, scooters and buses and grabbing coffee.",
+    siteUrl: "https://claude.ai/artifact/8XueyKr8tnz7cmNUxN6Pz3",
     inspiredBy: [
       { title: "My mechanics breakdown: Subway Surfers", href: "/my-work/01-game-mechanics-breakdown", note: "the endless-runner loop, missions and power-ups" },
       card("02", "core-loop", "Core loop", "dodge until you crash"),
       card("08", "real-time-pressure", "Real-time pressure", "the track never pauses"),
       card("11", "escalation", "Escalation", "the speed keeps climbing"),
       card("34", "movement-and-position", "Movement and position", "three lanes, jump or slide"),
+      card("39", "location-play", "Location play", "a real route through Cambridge and Boston"),
       card("47", "quests-and-missions", "Quests and missions", "three missions raise the multiplier"),
-      card("12", "chance", "Chance", "random magnets and shields"),
-      card("50", "feedback", "Feedback", "chimes, shake and particles"),
+      card("12", "chance", "Chance", "random umbrellas and coffee magnets"),
+      card("50", "feedback", "Feedback", "chimes, shake, and a banner at every stop"),
     ],
   },
   {
-    slug: "hot-potato-hum",
-    title: "Hot Potato Hum",
+    slug: "mic-drop",
+    title: "Mic Drop",
     kind: "Group",
-    detail: "a party game for 3–12 players and one phone. Do the prompt, pass it on, and don't be holding it when the hidden fuse runs out.",
+    detail: "a party game for 3–12 players and one phone. The phone is the mic: do the prompt (hum, sing, name three, act, rhyme), pass it left, and don't be holding it when the music cuts out.",
+    siteUrl: "https://claude.ai/artifact/Fg17kTtPgJQ7CpC1cRbM9j",
     inspiredBy: [
-      card("06", "timer-and-countdown", "Timer and countdown", "the fuse"),
-      card("14", "hidden-information", "Hidden information", "nobody knows when it blows"),
-      card("07", "turn-order", "Turn order", "the phone goes around the circle"),
-      card("11", "escalation", "Escalation", "shorter fuses each round"),
-      card("04", "lives-failure-and-retry", "Lives", "three hearts each"),
+      card("06", "timer-and-countdown", "Timer and countdown", "the song is the timer"),
+      card("14", "hidden-information", "Hidden information", "nobody knows when it cuts"),
+      card("07", "turn-order", "Turn order", "the mic goes around the circle"),
+      card("11", "escalation", "Escalation", "shorter songs, faster beats"),
+      card("04", "lives-failure-and-retry", "Lives", "three stars each"),
       card("24", "the-spect-actor", "The spect-actor", "the guessers drive the pace"),
       { title: "My mechanics breakdown: Uno", href: "/my-work/01-game-mechanics-breakdown", note: "turn order and a shuffled deck for the prompts" },
     ],

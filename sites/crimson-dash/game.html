@@ -1,0 +1,590 @@
+<title>Crimson Dash</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Graduate&family=Figtree:wght@400;600;800&display=swap">
+<style>
+  /* Layout: a varsity-jacket page. The track (canvas) on the left, the route and the rules on the right; one column on a phone. */
+  :root {
+    --maroon: #2b0d12;      /* page ground, the jacket */
+    --maroon-2: #3d141b;    /* raised panels */
+    --crimson: #b3203a;     /* the accent */
+    --cream: #f6ede4;       /* text, chenille-letter white */
+    --muted: #c9a9a6;       /* secondary text */
+    --gold: #f0b54a;        /* coffee, highlights */
+    --line: #5a2730;
+    --display: "Graduate", "Rockwell", "Courier New", serif;
+    --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+  [hidden] { display: none !important; }
+  html, body { background: var(--maroon); color: var(--cream); }
+  body { font-family: var(--body); font-size: 16px; line-height: 1.55; }
+  .page { max-width: 1040px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+  header { display: grid; gap: 6px; }
+  .eyebrow { margin: 0; color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+  h1 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(44px, 9vw, 84px); line-height: .95; letter-spacing: .01em; text-wrap: balance; color: var(--cream); text-shadow: 3px 3px 0 var(--crimson); }
+  .lede { margin: 6px 0 0; max-width: 60ch; color: var(--muted); font-size: 18px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 36px; align-items: start; }
+  @media (max-width: 820px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+  .stage-col { display: grid; gap: 14px; justify-items: center; }
+  .stage { position: relative; width: 100%; max-width: 400px; aspect-ratio: 360 / 600; border: 3px solid var(--cream); border-radius: 18px; overflow: hidden; background: #6c9a46; box-shadow: 0 0 0 6px var(--crimson); }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 22px; text-align: center; background: rgba(43, 13, 18, .9); }
+  .overlay h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 46px; line-height: 1; }
+  .overlay .big { font-size: 56px; }
+  .overlay p { margin: 0; color: var(--muted); font-size: 14px; }
+  .overlay h3 { margin: 8px 0 0; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  .level-up { color: var(--gold) !important; font-weight: 800; }
+  .missions { display: grid; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 14px; text-align: left; }
+  .missions li { display: grid; grid-template-columns: 1.4em 1fr; }
+  .missions li.done { color: var(--gold); }
+  .missions em { color: var(--muted); font-style: normal; }
+  .btn { padding: 12px 26px; border: 0; border-radius: 999px; background: var(--crimson); color: var(--cream); font: 800 16px var(--body); letter-spacing: .02em; cursor: pointer; box-shadow: 0 4px 0 #6e1022; }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #6e1022; }
+  .btn:focus-visible, .pad button:focus-visible, .quiet:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .quiet { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 600 13px var(--body); cursor: pointer; }
+  .pad { display: none; grid-template-columns: repeat(4, 64px); gap: 10px; }
+  .pad button { height: 58px; border: 2px solid var(--line); border-radius: 14px; background: var(--maroon-2); color: var(--cream); font-size: 24px; cursor: pointer; touch-action: manipulation; }
+  .pad button:active { background: var(--crimson); }
+  @media (hover: none), (pointer: coarse) { .pad { display: grid; } }
+  .keys { margin: 0; color: var(--muted); font-size: 13px; text-align: center; }
+
+  .info { display: grid; gap: 26px; min-width: 0; }
+  .info h2 { margin: 0 0 10px; font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--cream); }
+  .info p { margin: 0; max-width: 62ch; color: var(--muted); }
+  .route { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; border-left: 3px dashed var(--crimson); }
+  .route li { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 8px 0 8px 18px; }
+  .route li::before { content: ""; position: absolute; left: -8px; top: 15px; width: 13px; height: 13px; border-radius: 50%; background: var(--maroon); border: 3px solid var(--crimson); }
+  .route li.reached::before { background: var(--gold); border-color: var(--gold); }
+  .route .m { color: var(--gold); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .route strong { display: block; color: var(--cream); }
+  .route span { color: var(--muted); font-size: 14px; }
+  .legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 480px) { .legend { grid-template-columns: minmax(0, 1fr); } }
+  .legend div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--maroon-2); }
+  .legend b { display: block; color: var(--cream); }
+  .legend small { color: var(--muted); font-size: 13px; }
+  footer { color: var(--muted); font-size: 12px; }
+  @media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+</style>
+
+<div class="page">
+  <header>
+    <p class="eyebrow">A solo runner · Cambridge to Boston</p>
+    <h1>Crimson Dash</h1>
+    <p class="lede">You're late for your 9am. Sprint out of Harvard Yard, through the Square, over the Charles and down Comm Ave to the Common. Dodge tour groups, scooters and buses, grab every coffee, and see how far you get before you wipe out.</p>
+  </header>
+
+  <div class="layout">
+    <div class="stage-col">
+      <div class="stage">
+        <canvas id="track" width="360" height="600" aria-label="Crimson Dash track"></canvas>
+        <div class="overlay" id="overlay"></div>
+      </div>
+      <div class="pad" aria-label="Touch controls">
+        <button type="button" id="padLeft" aria-label="Move left">←</button>
+        <button type="button" id="padJump" aria-label="Jump">↑</button>
+        <button type="button" id="padSlide" aria-label="Slide">↓</button>
+        <button type="button" id="padRight" aria-label="Move right">→</button>
+      </div>
+      <p class="keys">← → change lanes · ↑ jump · ↓ slide · or swipe</p>
+      <button type="button" class="quiet" id="mute">Sound on</button>
+    </div>
+
+    <div class="info">
+      <section>
+        <h2>The route</h2>
+        <ol class="route" id="route"></ol>
+      </section>
+      <section>
+        <h2>What's in the way</h2>
+        <div class="legend">
+          <div><b>On the ground</b><small>Backpacks, scooters, geese. Jump them.</small></div>
+          <div><b>Overhead</b><small>Scaffolding, banners, branches. Slide under.</small></div>
+          <div><b>Big blocks</b><small>Tour groups, buses, snowbanks. Change lanes.</small></div>
+        </div>
+      </section>
+      <section>
+        <h2>Coffee and missions</h2>
+        <p>Every coffee is worth 10 points, and every metre is worth 1, times your multiplier. An umbrella blocks one crash (it's Boston). A coffee magnet pulls in every cup nearby for 8 seconds. Three missions are always active. Finish all three, over as many runs as you need, and your multiplier goes up for good.</p>
+      </section>
+      <footer>A fan-made game for TDM 155AI, week 11 (games). Not affiliated with Harvard or the City of Boston.</footer>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ---------------------------------------------------------------- rules
+  const RULES = {
+    startSpeed: 300, speedUp: 9, maxSpeed: 820,
+    jumpTime: 0.62, slideTime: 0.62, laneSwitchTime: 0.11,
+    rowGap: [260, 420], coinValue: 10, metresPerPixel: 0.05,
+    powerUpChance: 0.07, magnetTime: 8,
+  };
+  const W = 360, H = 600, LANES = 3, LANE_W = 92, LEFT = (W - LANE_W * LANES) / 2, PLAYER_Y = 500, R = 18;
+  const laneX = (l) => LEFT + LANE_W * l + LANE_W / 2;
+  const SAVE_KEY = "crimsonDash.v1";
+
+  // The route, by metres. After the Freedom Trail it loops back through every stop.
+  const ZONES = [
+    { at: 0, key: "yard", name: "Harvard Yard", sub: "Cambridge · the bricks under the elms",
+      lane: ["#a65a46", "#9c513e"], line: "rgba(255,230,210,.25)",
+      hurdle: { e: "🎒", n: "backpack" }, bar: { t: "BANNER", c: "#b3203a" }, wall: { e: "📸", t: "TOUR GROUP", c: ["#3f6fb5", "#2c4f86"] } },
+    { at: 400, key: "square", name: "Harvard Square", sub: "Mass Ave · crosswalks and newsstands",
+      lane: ["#3d3c42", "#38373d"], line: "rgba(255,255,255,.55)",
+      hurdle: { e: "🛴", n: "scooter" }, bar: { t: "SCAFFOLDING", c: "#e8a33a" }, wall: { e: "🚌", t: "BUS", c: ["#d9d4c7", "#a39f93"] } },
+    { at: 900, key: "river", name: "The Charles", sub: "Weeks Bridge · rowers below",
+      lane: ["#cdbf9f", "#c4b594"], line: "rgba(80,60,40,.3)",
+      hurdle: { e: "🦆", n: "geese" }, bar: { t: "BRIDGE BEAM", c: "#7a6a55" }, wall: { e: "🏃", t: "RUN CLUB", c: ["#2f9c8f", "#1f6f66"] } },
+    { at: 1500, key: "commave", name: "Comm Ave", sub: "Back Bay · brownstones and magnolias",
+      lane: ["#9d928a", "#958a82"], line: "rgba(255,255,255,.3)",
+      hurdle: { e: "🧳", n: "suitcase" }, bar: { t: "MAGNOLIA", c: "#e99ab8" }, wall: { e: "🚚", t: "MOVING TRUCK", c: ["#f2efe9", "#bdb7ab"] } },
+    { at: 2100, key: "common", name: "Boston Common", sub: "Downtown · the oldest park in the country",
+      lane: ["#cbb68b", "#c2ad82"], line: "rgba(90,70,40,.3)",
+      hurdle: { e: "🐿️", n: "squirrel" }, bar: { t: "LOW BRANCH", c: "#5b3b22" }, wall: { e: "❄️", t: "SNOWBANK", c: ["#ffffff", "#cfdbe6"] } },
+    { at: 2800, key: "trail", name: "Freedom Trail", sub: "Follow the red brick line",
+      lane: ["#8a5446", "#824d40"], line: "rgba(255,220,200,.25)",
+      hurdle: { e: "🧱", n: "loose brick" }, bar: { t: "TOUR SIGN", c: "#1f4b7a" }, wall: { e: "🚋", t: "TROLLEY", c: ["#3d7a3d", "#2a572a"] } },
+  ];
+  const LOOP_AT = 3500, LOOP_LEN = 600;
+  function zoneIndexAt(m) {
+    if (m < LOOP_AT) { let i = 0; ZONES.forEach((z, j) => { if (m >= z.at) i = j; }); return i; }
+    return Math.floor((m - LOOP_AT) / LOOP_LEN) % ZONES.length;
+  }
+
+  const MISSIONS = [
+    { id: "coffee-40", stat: "coins", goal: 40, text: "Grab 40 coffees in one run" },
+    { id: "coffee-120", stat: "coins", goal: 120, text: "Grab 120 coffees in one run" },
+    { id: "jumps-15", stat: "jumps", goal: 15, text: "Jump 15 times" },
+    { id: "slides-12", stat: "slides", goal: 12, text: "Slide 12 times" },
+    { id: "square", stat: "metres", goal: 400, text: "Make it to Harvard Square" },
+    { id: "charles", stat: "metres", goal: 900, text: "Cross the Charles" },
+    { id: "common", stat: "metres", goal: 2100, text: "Reach Boston Common" },
+    { id: "walls-20", stat: "walls", goal: 20, text: "Dodge 20 tour groups, buses and trucks" },
+    { id: "magnet", stat: "magnets", goal: 1, text: "Grab a coffee magnet" },
+    { id: "umbrella", stat: "saves", goal: 1, text: "Get saved by an umbrella" },
+    { id: "close-10", stat: "close", goal: 10, text: "Jump or slide past 10 things in your lane" },
+    { id: "score-3000", stat: "score", goal: 3000, text: "Score 3,000 in one run" },
+  ];
+  const missionById = (id) => MISSIONS.find((m) => m.id === id);
+  function pickMissions(exclude = []) {
+    const pool = MISSIONS.filter((m) => !exclude.includes(m.id)).map((m) => m.id);
+    const out = [];
+    while (out.length < 3 && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    return out;
+  }
+
+  // ---------------------------------------------------------------- save
+  function loadSave() {
+    const fresh = { best: 0, farthest: 0, multiplier: 1, missions: pickMissions(), done: [] };
+    try {
+      const s = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+      if (s && Array.isArray(s.missions) && s.missions.every(missionById)) return { ...fresh, ...s };
+    } catch (e) {}
+    return fresh;
+  }
+  function writeSave() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+  let save = loadSave();
+
+  // ---------------------------------------------------------------- sound
+  let actx = null, muted = false;
+  function sound(kind) {
+    if (muted) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+      const s = { coin: [1320, 1760, .08, "square", .05], jump: [380, 640, .14, "triangle", .12], slide: [300, 160, .14, "sawtooth", .06],
+        power: [520, 1040, .3, "triangle", .12], mission: [660, 1320, .4, "square", .08], zone: [440, 880, .5, "triangle", .1], crash: [180, 40, .5, "sawtooth", .2] }[kind];
+      o.type = s[3]; o.frequency.setValueAtTime(s[0], t); o.frequency.exponentialRampToValueAtTime(s[1], t + s[2]);
+      g.gain.setValueAtTime(s[4], t); g.gain.exponentialRampToValueAtTime(.0001, t + s[2]);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + s[2]);
+    } catch (e) {}
+  }
+
+  // ---------------------------------------------------------------- track generation
+  function makeRow(speed, zone) {
+    const free = Math.floor(Math.random() * LANES);
+    const hard = Math.min(1, (speed - RULES.startSpeed) / (RULES.maxSpeed - RULES.startSpeed));
+    const obstacles = [];
+    for (let lane = 0; lane < LANES; lane++) {
+      if (lane === free || Math.random() < .35 - hard * .2) continue;
+      const r = Math.random();
+      obstacles.push({ lane, kind: r < .38 ? "hurdle" : r < .7 ? "bar" : "wall" });
+    }
+    const coins = [];
+    const coinLane = Math.random() < .7 ? free : Math.floor(Math.random() * LANES);
+    if (!obstacles.some((o) => o.lane === coinLane && o.kind === "wall")) for (let i = 0; i < 5; i++) coins.push({ lane: coinLane, off: -60 - i * 34 });
+    const power = Math.random() < RULES.powerUpChance ? { lane: free, kind: Math.random() < .5 ? "magnet" : "umbrella" } : null;
+    return { obstacles, coins, power };
+  }
+  const LENGTH = { hurdle: 28, bar: 24, wall: 180 };
+  const PASS = { hurdle: "jump", bar: "slide", wall: null };
+
+  // ---------------------------------------------------------------- state
+  const canvas = document.getElementById("track"), ctx = canvas.getContext("2d");
+  const overlay = document.getElementById("overlay");
+  let run = null, phase = "ready", frame = 0, last = 0, result = null;
+
+  function newRun() {
+    return { t: 0, speed: RULES.startSpeed, distance: 0, untilRow: 220, lane: 1, x: laneX(1), jump: 0, slide: 0,
+      rows: [], coins: [], powers: [], particles: [], popups: [], magnet: 0, umbrella: 0, shake: 0, dead: 0,
+      zone: 0, banner: { i: 0, life: 2.4 },
+      stats: { coins: 0, jumps: 0, slides: 0, metres: 0, walls: 0, magnets: 0, saves: 0, close: 0, score: 0 } };
+  }
+
+  function act(move) {
+    if (phase !== "playing" || !run || run.dead) return;
+    if (move === "left" && run.lane > 0) run.lane--;
+    if (move === "right" && run.lane < LANES - 1) run.lane++;
+    if (move === "jump" && run.jump <= 0) { run.jump = RULES.jumpTime; run.slide = 0; run.stats.jumps++; sound("jump"); }
+    if (move === "slide" && run.slide <= 0) { run.slide = RULES.slideTime; run.jump = 0; run.stats.slides++; sound("slide"); }
+  }
+
+  function checkMissions() {
+    let changed = false;
+    for (const id of save.missions) {
+      const m = missionById(id);
+      if (!save.done.includes(id) && run.stats[m.stat] >= m.goal) {
+        save.done = [...save.done, id]; changed = true;
+        run.popups.push({ text: "✓ " + m.text, life: 2.4, y: 150 }); sound("mission");
+      }
+    }
+    if (changed) writeSave();
+  }
+
+  // ---------------------------------------------------------------- step
+  function step(dt) {
+    const mult = save.multiplier;
+    if (run.dead) {
+      run.dead += dt; run.shake = Math.max(0, run.shake - dt);
+      run.particles.forEach((p) => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; });
+      if (run.dead > .9) { endRun(); return false; }
+      return true;
+    }
+    run.t += dt;
+    run.speed = Math.min(RULES.maxSpeed, run.speed + RULES.speedUp * dt);
+    const move = run.speed * dt;
+    run.distance += move;
+    run.stats.metres = run.distance * RULES.metresPerPixel;
+    run.jump = Math.max(0, run.jump - dt); run.slide = Math.max(0, run.slide - dt);
+    run.magnet = Math.max(0, run.magnet - dt); run.shake = Math.max(0, run.shake - dt);
+    const tx = laneX(run.lane), st = (LANE_W / RULES.laneSwitchTime) * dt;
+    run.x += Math.sign(tx - run.x) * Math.min(Math.abs(tx - run.x), st);
+    const pl = Math.round((run.x - LEFT - LANE_W / 2) / LANE_W);
+
+    const zi = zoneIndexAt(run.stats.metres);
+    if (zi !== run.zone) { run.zone = zi; run.banner = { i: zi, life: 2.4 }; sound("zone"); }
+    if (run.banner) { run.banner.life -= dt; if (run.banner.life <= 0) run.banner = null; }
+
+    run.untilRow -= move;
+    if (run.untilRow <= 0) {
+      // Rows spawn just above the screen, about 25 m ahead, so they use the zone they'll be met in.
+      const zone = ZONES[zoneIndexAt(run.stats.metres + 25)];
+      const row = makeRow(run.speed, zone);
+      for (const o of row.obstacles) run.rows.push({ ...o, y: -40, length: LENGTH[o.kind], skin: zone[o.kind], zkey: zone.key });
+      for (const c of row.coins) run.coins.push({ x: laneX(c.lane), y: -40 + c.off });
+      if (row.power) run.powers.push({ ...row.power, y: -260 });
+      const t = Math.min(1, (run.speed - RULES.startSpeed) / (RULES.maxSpeed - RULES.startSpeed));
+      run.untilRow = RULES.rowGap[1] - (RULES.rowGap[1] - RULES.rowGap[0]) * t + Math.random() * 60;
+    }
+
+    for (const o of run.rows) {
+      o.y += move;
+      const top = o.y - o.length;
+      if (o.lane === pl && top < PLAYER_Y && o.y > PLAYER_Y - 260) o.threat = true;
+      const hit = o.lane === pl && top < PLAYER_Y + R - 4 && o.y > PLAYER_Y - R + 4;
+      if (hit && !o.cleared && !o.gone) {
+        const p = PASS[o.kind];
+        if ((p === "jump" && run.jump > .08) || (p === "slide" && run.slide > .05)) o.cleared = true;
+        else if (run.umbrella > 0) {
+          run.umbrella--; run.stats.saves++; o.gone = true; run.shake = .25;
+          run.popups.push({ text: "☂️ Saved!", life: 1, y: PLAYER_Y - 60 }); sound("power");
+        } else {
+          run.dead = .0001; run.shake = .45; sound("crash");
+          for (let i = 0; i < 26; i++) { const a = Math.random() * 6.28, s = 80 + Math.random() * 220;
+            run.particles.push({ x: run.x, y: PLAYER_Y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: .8, c: i % 3 ? "#b3203a" : "#f6ede4" }); }
+          return true;
+        }
+      }
+      if (!o.counted && top > PLAYER_Y + R) {
+        o.counted = true;
+        if (o.threat && !o.gone) { if (o.kind === "wall") run.stats.walls++; else if (o.cleared) run.stats.close++; }
+      }
+    }
+    run.rows = run.rows.filter((o) => !o.gone && o.y - o.length < H + 40);
+
+    for (const c of run.coins) {
+      c.y += move;
+      if (c.taken) continue;
+      const dx = run.x - c.x, dy = PLAYER_Y - c.y;
+      if (run.magnet > 0 && Math.abs(dy) < 260) { const k = Math.min(1, dt * 9); c.x += dx * k; c.y += dy * k; }
+      if (Math.hypot(run.x - c.x, PLAYER_Y - c.y) < R + 11 && run.jump < RULES.jumpTime * .85) {
+        c.taken = true; run.stats.coins++; sound("coin");
+        for (let i = 0; i < 5; i++) run.particles.push({ x: c.x, y: c.y, vx: (Math.random() - .5) * 160, vy: -60 - Math.random() * 120, life: .4, c: "#f0b54a" });
+      }
+    }
+    run.coins = run.coins.filter((c) => !c.taken && c.y < H + 20);
+
+    for (const p of run.powers) {
+      p.y += move;
+      if (!p.taken && p.lane === pl && Math.abs(p.y - PLAYER_Y) < R + 16) {
+        p.taken = true;
+        if (p.kind === "magnet") { run.magnet = RULES.magnetTime; run.stats.magnets++; run.popups.push({ text: "🧲 Coffee magnet!", life: 1.4, y: PLAYER_Y - 70 }); }
+        else { run.umbrella = 1; run.popups.push({ text: "☂️ Umbrella: one free crash", life: 1.4, y: PLAYER_Y - 70 }); }
+        sound("power");
+      }
+    }
+    run.powers = run.powers.filter((p) => !p.taken && p.y < H + 30);
+
+    run.particles.forEach((p) => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; });
+    run.particles = run.particles.filter((p) => p.life > 0);
+    run.popups.forEach((p) => { p.life -= dt; p.y -= 20 * dt; });
+    run.popups = run.popups.filter((p) => p.life > 0);
+    run.stats.score = Math.floor((run.stats.metres + run.stats.coins * RULES.coinValue) * mult);
+    checkMissions();
+    return true;
+  }
+
+  // ---------------------------------------------------------------- drawing
+  const rnd = (k, s) => { const x = Math.sin(k * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const STRIP = 120;
+
+  function drawSide(zkey, k, x0, y, right) {
+    // x0 = left edge of a 42-px side strip; y = top of the strip (STRIP tall)
+    const w = LEFT, r1 = rnd(k, right ? 3 : 1), r2 = rnd(k, right ? 4 : 2);
+    const inner = right ? x0 : x0 + w; // edge next to the track
+    if (zkey === "yard") {
+      ctx.fillStyle = "#5e8f3c"; ctx.fillRect(x0, y, w, STRIP);
+      if (r1 < .45) { // a brick hall
+        ctx.fillStyle = "#8b3a2b"; const bx = right ? x0 + 12 : x0; ctx.fillRect(bx, y + 8, 30, STRIP - 16);
+        ctx.fillStyle = "#f3e6d4"; for (let wy = y + 18; wy < y + STRIP - 18; wy += 18) { ctx.fillRect(bx + 6, wy, 6, 8); ctx.fillRect(bx + 18, wy, 6, 8); }
+      } else { tree(x0 + w / 2 + (r2 - .5) * 10, y + STRIP / 2, 15, "#2f5e25"); }
+    } else if (zkey === "square") {
+      ctx.fillStyle = "#8d8882"; ctx.fillRect(x0, y, w, STRIP);
+      ctx.strokeStyle = "rgba(0,0,0,.15)"; ctx.lineWidth = 1; for (let jy = y; jy < y + STRIP; jy += 30) { ctx.beginPath(); ctx.moveTo(x0, jy); ctx.lineTo(x0 + w, jy); ctx.stroke(); }
+      const colors = ["#b3203a", "#1f6f66", "#e8a33a", "#3f6fb5", "#6b3fa0"];
+      const ax = right ? x0 + w - 12 : x0; ctx.fillStyle = colors[Math.floor(r1 * colors.length)]; ctx.fillRect(ax, y + 6, 12, STRIP - 12);
+      ctx.fillStyle = "rgba(255,255,255,.5)"; for (let sy = y + 10; sy < y + STRIP - 10; sy += 12) ctx.fillRect(ax, sy, 12, 5);
+      if (r2 < .3) { ctx.font = "20px serif"; ctx.textAlign = "center"; ctx.fillText("🚲", x0 + w / 2, y + STRIP / 2); }
+    } else if (zkey === "river") {
+      ctx.fillStyle = "#3b6e98"; ctx.fillRect(x0, y, w, STRIP);
+      ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.lineWidth = 2;
+      for (let i = 0; i < 3; i++) { const yy = y + 20 + i * 38 + r1 * 10; ctx.beginPath(); ctx.moveTo(x0 + 6, yy); ctx.quadraticCurveTo(x0 + w / 2, yy - 5, x0 + w - 6, yy); ctx.stroke(); }
+      if (r2 < .35) { ctx.fillStyle = "#f6ede4"; ctx.fillRect(x0 + w / 2 - 2, y + 20, 4, 70); ctx.strokeStyle = "#f6ede4"; ctx.lineWidth = 1.5;
+        for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(x0 + 4, y + 30 + i * 15); ctx.lineTo(x0 + w - 4, y + 34 + i * 15); ctx.stroke(); } }
+      ctx.fillStyle = "#e3d6ba"; ctx.fillRect(inner - (right ? 0 : 5), y, 5, STRIP); // the railing
+    } else if (zkey === "commave") {
+      ctx.fillStyle = "#b0644f"; ctx.fillRect(x0, y, w, STRIP);
+      const bx = right ? x0 + 10 : x0; ctx.fillStyle = r1 < .5 ? "#6b4433" : "#7d5240"; ctx.fillRect(bx, y + 2, 32, STRIP - 4);
+      ctx.fillStyle = "#e9dcc8"; for (let wy = y + 12; wy < y + STRIP - 12; wy += 24) ctx.fillRect(bx + 8, wy, 16, 10);
+      if (r2 < .55) { const cx = right ? x0 + 6 : x0 + w - 6; tree(cx, y + STRIP / 2, 10, "#e99ab8"); }
+    } else if (zkey === "common") {
+      ctx.fillStyle = "#6c9a46"; ctx.fillRect(x0, y, w, STRIP);
+      if (r1 < .6) tree(x0 + w / 2 + (r2 - .5) * 12, y + STRIP / 2, 16, "#36652a");
+      else { ctx.fillStyle = "#2b2b2b"; ctx.fillRect(inner + (right ? 6 : -9), y + STRIP / 2 - 2, 3, 3); ctx.fillStyle = "#f0d48a"; ctx.beginPath(); ctx.arc(inner + (right ? 7.5 : -7.5), y + STRIP / 2, 5, 0, 6.28); ctx.globalAlpha = .5; ctx.fill(); ctx.globalAlpha = 1; }
+    } else {
+      ctx.fillStyle = "#7d6e63"; ctx.fillRect(x0, y, w, STRIP);
+      ctx.fillStyle = "rgba(0,0,0,.12)"; for (let cy = y; cy < y + STRIP; cy += 10) for (let cx = x0 + ((cy / 10) % 2) * 5; cx < x0 + w; cx += 10) ctx.fillRect(cx, cy, 8, 8);
+      const bx = right ? x0 + 12 : x0; ctx.fillStyle = r1 < .5 ? "#9b3b2c" : "#a8805a"; ctx.fillRect(bx, y + 6, 30, STRIP - 12);
+      ctx.fillStyle = "#f3e6d4"; for (let wy = y + 16; wy < y + STRIP - 16; wy += 20) ctx.fillRect(bx + 10, wy, 10, 10);
+    }
+  }
+  function tree(x, y, r, c) {
+    ctx.fillStyle = "rgba(0,0,0,.2)"; ctx.beginPath(); ctx.arc(x + 4, y + 5, r, 0, 6.28); ctx.fill();
+    ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.28); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.12)"; ctx.beginPath(); ctx.arc(x - r * .3, y - r * .3, r * .45, 0, 6.28); ctx.fill();
+  }
+
+  function drawWorld(dist) {
+    const first = Math.floor((dist - PLAYER_Y - STRIP) / STRIP), lastK = Math.ceil((dist + (H - PLAYER_Y) + STRIP) / STRIP);
+    // Strip k covers world distance [k*STRIP, (k+1)*STRIP]; screen y = PLAYER_Y - (d - dist).
+    for (let k = lastK; k >= first - 1; k--) {
+      const yBottom = PLAYER_Y - (k * STRIP - dist), yTop = yBottom - STRIP;
+      if (yBottom < -STRIP || yTop > H + STRIP) continue;
+      const z = ZONES[zoneIndexAt(Math.max(0, k * STRIP) * RULES.metresPerPixel)];
+      for (let l = 0; l < LANES; l++) { ctx.fillStyle = z.lane[l % 2]; ctx.fillRect(LEFT + l * LANE_W, yTop, LANE_W, STRIP + 1); }
+      // surface texture
+      ctx.strokeStyle = "rgba(0,0,0,.08)"; ctx.lineWidth = 1;
+      if (z.key === "yard" || z.key === "trail") for (let yy = yTop; yy < yBottom; yy += 14) { ctx.beginPath(); ctx.moveTo(LEFT, yy); ctx.lineTo(LEFT + LANE_W * LANES, yy); ctx.stroke(); }
+      if (z.key === "trail") { ctx.fillStyle = "#c2272d"; ctx.fillRect(laneX(1) - 9, yTop, 6, STRIP + 1); ctx.fillRect(laneX(1) + 3, yTop, 6, STRIP + 1); }
+      if (z.key === "square" && k % 6 === 0) { ctx.fillStyle = "rgba(255,255,255,.75)"; for (let cx = LEFT + 6; cx < LEFT + LANE_W * LANES - 6; cx += 22) ctx.fillRect(cx, yTop + 30, 12, 46); }
+      // lane lines
+      ctx.strokeStyle = z.line; ctx.lineWidth = 2; ctx.setLineDash([20, 24]); ctx.lineDashOffset = -(dist % 44);
+      for (let l = 1; l < LANES; l++) { ctx.beginPath(); ctx.moveTo(LEFT + l * LANE_W, yTop); ctx.lineTo(LEFT + l * LANE_W, yBottom); ctx.stroke(); }
+      ctx.setLineDash([]);
+      drawSide(z.key, k, 0, yTop, false);
+      drawSide(z.key, k, LEFT + LANE_W * LANES, yTop, true);
+    }
+  }
+
+  function drawObstacle(o) {
+    const x = LEFT + o.lane * LANE_W + 8, w = LANE_W - 16, top = o.y - o.length;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    if (o.kind === "hurdle") {
+      ctx.fillStyle = "rgba(0,0,0,.28)"; ctx.beginPath(); ctx.ellipse(x + w / 2, o.y - 4, 26, 8, 0, 0, 6.28); ctx.fill();
+      ctx.font = "34px serif"; ctx.fillText(o.skin.e, x + w / 2, top + 8);
+    } else if (o.kind === "bar") {
+      ctx.fillStyle = "rgba(0,0,0,.3)"; ctx.fillRect(x - 4, top + 10, w + 8, o.length);
+      ctx.fillStyle = "#2b2b2b"; ctx.fillRect(x - 6, top - 6, 6, o.length + 12); ctx.fillRect(x + w, top - 6, 6, o.length + 12);
+      ctx.fillStyle = o.skin.c; ctx.fillRect(x - 2, top, w + 4, o.length);
+      ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.font = "800 10px Figtree, sans-serif"; ctx.fillText(o.skin.t, x + w / 2, top + o.length / 2 + 1);
+      ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = "800 10px Figtree, sans-serif"; ctx.fillText("▼ SLIDE ▼", x + w / 2, top - 12);
+    } else {
+      const g = ctx.createLinearGradient(0, top, 0, o.y); g.addColorStop(0, o.skin.c[0]); g.addColorStop(1, o.skin.c[1]);
+      ctx.fillStyle = "rgba(0,0,0,.3)"; ctx.beginPath(); ctx.roundRect(x + 4, top + 6, w, o.length, 12); ctx.fill();
+      ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(x, top, w, o.length, 12); ctx.fill();
+      ctx.font = "26px serif"; for (let yy = top + 30; yy < o.y - 20; yy += 46) ctx.fillText(o.skin.e, x + w / 2, yy);
+      const light = o.skin.c[0] === "#ffffff" || o.skin.c[0] === "#f2efe9" || o.skin.c[0] === "#d9d4c7";
+      ctx.fillStyle = light ? "#2b0d12" : "#ffffff"; ctx.font = "800 10px Figtree, sans-serif";
+      ctx.save(); ctx.translate(x + w - 10, top + o.length / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(o.skin.t, 0, 0); ctx.restore();
+    }
+  }
+
+  function drawPlayer() {
+    const air = run.jump > 0 ? Math.sin((1 - run.jump / RULES.jumpTime) * Math.PI) : 0;
+    ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(run.x, PLAYER_Y + R * .9, R * (1 - air * .3), 6, 0, 0, 6.28); ctx.fill();
+    if (run.dead) return;
+    ctx.save(); ctx.translate(run.x, PLAYER_Y - air * 28);
+    const s = 1 + air * .4; if (run.slide > 0) ctx.scale(1.25, .55); else ctx.scale(s, s);
+    const swing = Math.sin(run.t * 18) * 6;
+    ctx.fillStyle = "#e3b48a"; ctx.beginPath(); ctx.arc(-17, swing, 5, 0, 6.28); ctx.arc(17, -swing, 5, 0, 6.28); ctx.fill(); // hands
+    ctx.fillStyle = "#b3203a"; ctx.beginPath(); ctx.roundRect(-15, -14, 30, 28, 10); ctx.fill(); // hoodie
+    ctx.fillStyle = "#7d1428"; ctx.beginPath(); ctx.roundRect(-10, -2, 20, 15, 5); ctx.fill(); // backpack
+    ctx.fillStyle = "#f6ede4"; ctx.font = "800 9px Graduate, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("H", 0, 6);
+    ctx.fillStyle = "#3b2a20"; ctx.beginPath(); ctx.arc(0, -15, 9, 0, 6.28); ctx.fill(); // head, from above
+    if (run.umbrella > 0) { ctx.strokeStyle = "#f0b54a"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, -2, R + 10, 0, 6.28); ctx.stroke(); }
+    ctx.restore();
+  }
+
+  function draw() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== W * dpr) { canvas.width = W * dpr; canvas.height = H * dpr; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const r = run || newRun();
+    const sh = r.shake > 0 ? r.shake * 18 : 0;
+    ctx.save(); ctx.translate((Math.random() - .5) * sh, (Math.random() - .5) * sh);
+    drawWorld(r.distance);
+    if (run) {
+      for (const c of run.coins) { // coffee cups
+        ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(c.x + 2, c.y + 9, 8, 3, 0, 0, 6.28); ctx.fill();
+        ctx.fillStyle = "#f6ede4"; ctx.beginPath(); ctx.moveTo(c.x - 7, c.y - 8); ctx.lineTo(c.x + 7, c.y - 8); ctx.lineTo(c.x + 5, c.y + 8); ctx.lineTo(c.x - 5, c.y + 8); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#f0b54a"; ctx.fillRect(c.x - 6, c.y - 2, 12, 5);
+        ctx.fillStyle = "#4a2c1d"; ctx.fillRect(c.x - 8, c.y - 11, 16, 4);
+      }
+      for (const p of run.powers) {
+        const pulse = 1 + Math.sin(run.t * 8) * .08;
+        ctx.save(); ctx.translate(laneX(p.lane), p.y); ctx.scale(pulse, pulse);
+        ctx.fillStyle = "#f0b54a"; ctx.beginPath(); ctx.arc(0, 0, 18, 0, 6.28); ctx.fill();
+        ctx.font = "22px serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(p.kind === "magnet" ? "🧲" : "☂️", 0, 1);
+        ctx.restore();
+      }
+      for (const o of run.rows) drawObstacle(o);
+      drawPlayer();
+      for (const p of run.particles) { ctx.globalAlpha = Math.max(0, p.life * 2); ctx.fillStyle = p.c; ctx.fillRect(p.x - 3, p.y - 3, 6, 6); }
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+    if (!run) return;
+
+    // HUD
+    ctx.fillStyle = "rgba(43,13,18,.85)"; ctx.fillRect(0, 0, W, 48);
+    ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.fillStyle = "#f6ede4"; ctx.font = "400 22px Graduate, serif";
+    ctx.fillText(run.stats.score.toLocaleString(), 12, 24);
+    ctx.textAlign = "center"; ctx.fillStyle = "#f0b54a"; ctx.font = "800 14px Figtree, sans-serif"; ctx.fillText("☕ " + run.stats.coins, W / 2 + 10, 24);
+    ctx.textAlign = "right"; ctx.fillStyle = "#e7a3ad"; ctx.fillText("x" + save.multiplier + "  " + Math.floor(run.stats.metres) + " m", W - 12, 24);
+    if (run.magnet > 0) { ctx.fillStyle = "#f0b54a"; ctx.fillRect(0, 48, W * (run.magnet / RULES.magnetTime), 3); }
+    if (run.banner) {
+      const z = ZONES[run.banner.i], a = Math.min(1, run.banner.life * 1.5, (2.4 - run.banner.life) * 4);
+      ctx.globalAlpha = a; ctx.fillStyle = "rgba(43,13,18,.82)"; ctx.fillRect(0, 86, W, 66);
+      ctx.textAlign = "center"; ctx.fillStyle = "#f0b54a"; ctx.font = "800 10px Figtree, sans-serif"; ctx.fillText("NOW ENTERING", W / 2, 100);
+      ctx.fillStyle = "#f6ede4"; ctx.font = "400 24px Graduate, serif"; ctx.fillText(z.name.toUpperCase(), W / 2, 122);
+      ctx.fillStyle = "#e7a3ad"; ctx.font = "600 11px Figtree, sans-serif"; ctx.fillText(z.sub, W / 2, 142);
+      ctx.globalAlpha = 1;
+    }
+    ctx.textAlign = "center";
+    for (const p of run.popups) { ctx.globalAlpha = Math.min(1, p.life * 2); ctx.fillStyle = "#ffffff"; ctx.font = "800 14px Figtree, sans-serif";
+      ctx.strokeStyle = "rgba(43,13,18,.9)"; ctx.lineWidth = 4; ctx.strokeText(p.text, W / 2, p.y); ctx.fillText(p.text, W / 2, p.y); }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const going = phase === "playing" ? step(dt) : false;
+    draw();
+    if (going) frame = requestAnimationFrame(loop);
+  }
+
+  // ---------------------------------------------------------------- screens
+  function missionList(ids, done, stats) {
+    return '<ul class="missions">' + ids.map((id) => {
+      const m = missionById(id), fin = done.includes(id);
+      const prog = stats && !fin ? ` <em>(${Math.min(m.goal, Math.floor(stats[m.stat] || 0)).toLocaleString()}/${m.goal.toLocaleString()})</em>` : "";
+      return `<li class="${fin ? "done" : ""}"><span>${fin ? "✓" : "○"}</span><span>${m.text}${prog}</span></li>`;
+    }).join("") + "</ul>";
+  }
+  function showReady() {
+    overlay.innerHTML = `<p class="eyebrow">8:52 AM · Harvard Yard</p><h2>Ready?</h2>
+      <p>Best ${save.best.toLocaleString()} · Farthest ${Math.floor(save.farthest).toLocaleString()} m · Multiplier x${save.multiplier}</p>
+      <h3>Missions</h3>${missionList(save.missions, save.done)}<button type="button" class="btn" id="go">Run (space)</button>`;
+    overlay.hidden = false;
+    document.getElementById("go").onclick = start;
+  }
+  function showOver() {
+    const z = ZONES[zoneIndexAt(result.metres)];
+    overlay.innerHTML = `<p class="eyebrow">${result.newBest ? "New best!" : "Wiped out at " + z.name}</p><h2 class="big">${result.score.toLocaleString()}</h2>
+      <p>${Math.floor(result.metres).toLocaleString()} m · ${result.coins} coffees · best ${save.best.toLocaleString()}</p>
+      ${result.levelled ? `<p class="level-up">All three missions done. Multiplier is now x${save.multiplier}!</p>` : ""}
+      <h3>${result.levelled ? "Missions finished" : "Missions"}</h3>${missionList(result.missions, result.done, result.stats)}
+      <button type="button" class="btn" id="go">Run again (space)</button>`;
+    overlay.hidden = false;
+    document.getElementById("go").onclick = start;
+  }
+  function start() {
+    run = newRun(); phase = "playing"; overlay.hidden = true;
+    cancelAnimationFrame(frame); last = performance.now(); frame = requestAnimationFrame(loop);
+    canvas.focus?.();
+  }
+  function endRun() {
+    const s = run.stats, prevBest = save.best;
+    const missions = save.missions.slice(), done = save.done.slice();
+    save.best = Math.max(save.best, s.score); save.farthest = Math.max(save.farthest, s.metres);
+    let levelled = false;
+    if (save.missions.every((id) => save.done.includes(id))) { save.multiplier++; save.missions = pickMissions(save.missions); save.done = []; levelled = true; }
+    writeSave();
+    result = { score: s.score, metres: s.metres, coins: s.coins, newBest: s.score > prevBest, levelled, stats: { ...s }, missions, done };
+    phase = "over"; renderRoute(); showOver();
+  }
+
+  function renderRoute() {
+    document.getElementById("route").innerHTML = ZONES.map((z) =>
+      `<li class="${save.farthest >= z.at ? "reached" : ""}"><span class="m">${z.at.toLocaleString()} m</span><div><strong>${z.name}</strong><span>${z.sub}</span></div></li>`).join("") +
+      `<li class="${save.farthest >= LOOP_AT ? "reached" : ""}"><span class="m">${LOOP_AT.toLocaleString()} m</span><div><strong>Lap two</strong><span>Back through every stop, faster</span></div></li>`;
+  }
+
+  // ---------------------------------------------------------------- input
+  window.addEventListener("keydown", (e) => {
+    const k = e.key.toLowerCase();
+    if (phase !== "playing") { if (k === " " || k === "enter") { e.preventDefault(); start(); } return; }
+    const m = { arrowleft: "left", a: "left", arrowright: "right", d: "right", arrowup: "jump", w: "jump", " ": "jump", arrowdown: "slide", s: "slide" }[k];
+    if (m) { e.preventDefault(); act(m); }
+  });
+  let sx = 0, sy = 0, tracking = false;
+  canvas.addEventListener("pointerdown", (e) => { tracking = true; sx = e.clientX; sy = e.clientY; });
+  window.addEventListener("pointerup", (e) => {
+    if (!tracking) return; tracking = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return act("jump");
+    if (Math.abs(dx) > Math.abs(dy)) act(dx < 0 ? "left" : "right"); else act(dy < 0 ? "jump" : "slide");
+  });
+  [["padLeft", "left"], ["padJump", "jump"], ["padSlide", "slide"], ["padRight", "right"]].forEach(([id, m]) =>
+    document.getElementById(id).addEventListener("pointerdown", (e) => { e.preventDefault(); act(m); }));
+  const muteBtn = document.getElementById("mute");
+  muteBtn.onclick = () => { muted = !muted; muteBtn.textContent = muted ? "Sound off" : "Sound on"; };
+
+  renderRoute(); draw(); showReady();
+  if (document.fonts) document.fonts.ready.then(() => { if (phase !== "playing") draw(); });
+})();
+</script>

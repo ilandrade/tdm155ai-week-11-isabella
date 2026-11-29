@@ -1,4 +1,4 @@
-/* My games: the index list, Lane Dash, then Hot Potato Hum. Colours come from the site's tokens in globals.css. */
+/* My games: the index list. The games themselves are standalone sites in sites/ at the repo root. */
 
 .my-game-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
 .my-game-list li { display: flex; flex-direction: column; gap: 10px; padding: 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--wash); }
@@ -7,62 +7,5 @@
 .my-game-list p { margin: 0; color: var(--muted); line-height: 1.6; }
 .my-game-list .my-game-credits { font-size: 13px; }
 .my-game-list .my-game-credits a { color: var(--accent); }
-.my-game-list .game-button { align-self: flex-start; margin-top: auto; text-decoration: none; }
-
-/* Lane Dash */
-.dash { gap: 14px; }
-.dash-stage { position: relative; width: min(100%, 380px); aspect-ratio: 360 / 600; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #140f22; }
-.dash-canvas { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; }
-.dash-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; background: rgba(16, 13, 28, .9); text-align: center; }
-.dash-overlay h2 { margin: 0; font-size: 48px; letter-spacing: -.05em; }
-.dash-overlay h3 { margin: 10px 0 0; color: var(--muted); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
-.dash-best { margin: 0; color: var(--muted); font-size: 14px; }
-.dash-level { margin: 4px 0 0; color: var(--cyan); font-weight: 700; }
-.dash-missions { display: grid; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; font-size: 14px; text-align: left; }
-.dash-missions li span { display: inline-block; width: 1.2em; color: var(--muted); }
-.dash-missions li.done { color: var(--cyan); }
-.dash-missions li.done span { color: var(--cyan); }
-.dash-missions em { color: var(--muted); font-style: normal; }
-.dash-controls { display: grid; grid-template-columns: repeat(4, 64px); gap: 10px; }
-.dash-controls button { height: 56px; border: 1px solid var(--line); border-radius: 12px; background: var(--wash); color: var(--ink); font: inherit; font-size: 22px; cursor: pointer; touch-action: manipulation; }
-.dash-controls button:active { background: var(--hover); }
-@media (hover: hover) and (pointer: fine) { .dash-controls { display: none; } }
-
-/* Hot Potato Hum */
-.hph { position: relative; min-height: 520px; justify-content: center; }
-.hph-panel { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(100%, 460px); text-align: center; }
-.hph-panel h2 { margin: 0; font-size: clamp(34px, 7vw, 52px); letter-spacing: -.05em; }
-.hph-names { display: grid; gap: 8px; width: 100%; }
-.hph-name-row { display: flex; gap: 8px; }
-.hph-name-row input { flex: 1; min-width: 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--wash); color: var(--ink); font: inherit; font-size: 17px; }
-.hph-name-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.hph-remove { width: 46px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--muted); font: inherit; font-size: 20px; cursor: pointer; }
-.hph-error { margin: 0; color: var(--error); }
-.hph-big { padding: 16px 34px; font-size: 18px; }
-.hph-standings { display: grid; gap: 6px; width: 100%; margin: 0; padding: 0; list-style: none; }
-.hph-standings li { display: flex; justify-content: space-between; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
-.hph-standings li.holder { border-color: var(--accent); }
-.hph-standings li.out { opacity: .4; text-decoration: line-through; }
-.hph-hearts { color: var(--accent); letter-spacing: .1em; }
-.hph-live { display: flex; flex-direction: column; align-items: center; gap: 16px; width: min(100%, 480px); text-align: center; }
-.hph-potato { font-size: 64px; animation: hph-shake .35s infinite; }
-.hph-turn { margin: 0; font-size: clamp(30px, 7vw, 44px); font-weight: 800; letter-spacing: -.04em; }
-.hph-card { width: 100%; padding: 26px 22px; border: 2px solid var(--accent); border-radius: 18px; background: var(--wash); }
-.hph-card.kind-hum { border-color: #ff9bc9; }
-.hph-card.kind-name { border-color: #65f5d2; }
-.hph-card.kind-act { border-color: #ffd166; }
-.hph-card.kind-rhyme { border-color: #a99bff; }
-.hph-kind { margin: 0; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-.hph-prompt { margin: 10px 0; font-size: clamp(26px, 6vw, 36px); font-weight: 800; line-height: 1.15; letter-spacing: -.03em; }
-.hph-how { margin: 0; color: var(--muted); font-size: 14px; }
-.hph-pass { width: 100%; padding: 20px; font-size: 20px; }
-.hph-explosion { font-size: 80px; animation: hph-pop .5s ease-out; }
-.hph-loser { margin: 0; font-size: 20px; font-weight: 700; }
-.hph-mute { margin-top: 8px; }
-.hph-boom { animation: hph-flash .6s ease-out; }
-.game-button:disabled { opacity: .4; cursor: not-allowed; }
-
-@keyframes hph-shake { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) scale(1.05); } }
-@keyframes hph-pop { 0% { transform: scale(.2); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
-@keyframes hph-flash { 0% { background: rgba(255, 138, 128, .5); } 100% { background: transparent; } }
-@media (prefers-reduced-motion: reduce) { .hph-potato, .hph-explosion, .hph-boom { animation: none; } }
+.my-game-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.my-game-actions .game-button { text-decoration: none; }
