@@ -10,9 +10,9 @@ My own work for TDM 155AI week 11 (games, class of 2026-11-18), built on the cla
 - `/my-work/01-game-mechanics-breakdown`: Subway Surfers, Mario Kart, Uno, and Just Dance broken into the class's mechanic cards, with a comparison table.
 - `/my-work/02-my-two-games`: how Crimson Dash and Mic Drop work, and the mechanics each one is built from.
 
-## Process site and GitHub Pages
+## Process site
 
-**[https://ilandrade.github.io/tdm155ai-week-11-isabella/](https://ilandrade.github.io/tdm155ai-week-11-isabella/)** explains how the two games went from the class mechanics breakdown to finished sites, how they're built, and how I use the class NFC card to share my work at meetings. It's `docs/index.html`, with screenshots in `docs/img/`. GitHub Pages serves the `docs/` folder on `main`.
+**[https://claude.ai/artifact/PE4YZ6sn7bkR2zkGKyS7rY](https://claude.ai/artifact/PE4YZ6sn7bkR2zkGKyS7rY)** explains how the two games went from the class mechanics breakdown to finished sites, how they're built, and how I use the class NFC card to share my work at meetings. It's `docs/index.html`, with screenshots in `docs/img/`. It's published as a private claude.ai page that I share, and the games are playable inside it.
 
 ## My games
 
@@ -20,8 +20,8 @@ Each game is its own standalone site in `sites/<game>/`: `game.html` is the page
 
 | Route | What it does | File to edit |
 | --- | --- | --- |
-| [Crimson Dash](https://ilandrade.github.io/tdm155ai-week-11-isabella/crimson-dash/) | **Solo** runner from Harvard Yard to Boston Common: dodge tour groups, scooters and buses, grab coffee, finish missions to raise your multiplier. Keyboard or swipe. | `sites/crimson-dash/game.html` |
-| [Mic Drop](https://ilandrade.github.io/tdm155ai-week-11-isabella/mic-drop/) | **Group** party game, 3–12 players, one phone, ballroom-show style: hum a real song, sing, name three, act or rhyme, pass the mic, and don't be holding it when the music stops. | `sites/mic-drop/game.html` |
+| [Crimson Dash](https://claude.ai/artifact/PE4YZ6sn7bkR2zkGKyS7rY) | **Solo** runner from Harvard Yard to Boston Common: dodge tour groups, scooters and buses, grab coffee, finish missions to raise your multiplier. Keyboard or swipe. | `sites/crimson-dash/game.html` |
+| [Mic Drop](https://claude.ai/artifact/PE4YZ6sn7bkR2zkGKyS7rY) | **Group** party game, 3–12 players, one phone, ballroom-show style: hum a real song, sing, name three, act or rhyme, pass the mic, and don't be holding it when the music stops. | `sites/mic-drop/game.html` |
 
 ## Run it
 

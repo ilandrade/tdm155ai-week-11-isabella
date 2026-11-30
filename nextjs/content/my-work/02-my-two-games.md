@@ -7,7 +7,7 @@ I built two games this week. One is for playing alone and one is for a group. Ea
 
 ## Crimson Dash (solo)
 
-[Play Crimson Dash](https://ilandrade.github.io/tdm155ai-week-11-isabella/crimson-dash/) · source in `sites/crimson-dash/`
+[Play Crimson Dash](https://claude.ai/artifact/PE4YZ6sn7bkR2zkGKyS7rY) · source in `sites/crimson-dash/`
 
 You're late for your 9am. Run out of Harvard Yard, through Harvard Square, over the Charles on Weeks Bridge, down Comm Ave, across Boston Common and onto the Freedom Trail. After that it loops back through every stop, faster. Each stop has its own scenery and its own obstacles: tour groups in the Yard, scooters and buses in the Square, geese and a run club on the bridge, moving trucks on Comm Ave, snowbanks on the Common, trolleys on the Freedom Trail. Things on the ground get jumped, overhead things get slid under, and big blocks mean changing lanes. Coffee cups are the coins.
 
@@ -25,7 +25,7 @@ Every row of obstacles has at least one lane you can run straight through, so th
 
 ## Mic Drop (group)
 
-[Play Mic Drop](https://ilandrade.github.io/tdm155ai-week-11-isabella/mic-drop/) · source in `sites/mic-drop/`
+[Play Mic Drop](https://claude.ai/artifact/PE4YZ6sn7bkR2zkGKyS7rY) · source in `sites/mic-drop/`
 
 A party game for 3 to 12 people and one phone, styled like a ballroom dance show: midnight blue and gold, a spinning mirror ball, judges' scorecards for the standings, and a burst of sequins when someone gets caught. It's musical chairs crossed with karaoke. The phone is the mic, and a beat plays while it goes around the circle. Whoever holds it does the card on screen:
 

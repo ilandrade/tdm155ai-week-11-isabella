@@ -9,7 +9,7 @@ export const MY_GAMES = [
     title: "Crimson Dash",
     kind: "Solo",
     detail: "a solo runner. You're late for your 9am: sprint from Harvard Yard through the Square, over the Charles and down Comm Ave to Boston Common, dodging tour groups, scooters and buses and grabbing coffee.",
-    siteUrl: "https://ilandrade.github.io/tdm155ai-week-11-isabella/crimson-dash/",
+    siteUrl: "https://claude.ai/artifact/PE4YZ6sn7bkR2zkGKyS7rY",
     inspiredBy: [
       { title: "My mechanics breakdown: Subway Surfers", href: "/my-work/01-game-mechanics-breakdown", note: "the endless-runner loop, missions and power-ups" },
       card("02", "core-loop", "Core loop", "dodge until you crash"),
@@ -27,7 +27,7 @@ export const MY_GAMES = [
     title: "Mic Drop",
     kind: "Group",
     detail: "a party game for 3–12 players and one phone. The phone is the mic: do the prompt (hum, sing, name three, act, rhyme), pass it left, and don't be holding it when the music cuts out.",
-    siteUrl: "https://ilandrade.github.io/tdm155ai-week-11-isabella/mic-drop/",
+    siteUrl: "https://claude.ai/artifact/PE4YZ6sn7bkR2zkGKyS7rY",
     inspiredBy: [
       card("06", "timer-and-countdown", "Timer and countdown", "the song is the timer"),
       card("14", "hidden-information", "Hidden information", "nobody knows when it cuts"),
