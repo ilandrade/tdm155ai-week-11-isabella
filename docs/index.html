@@ -30,8 +30,8 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans)}
 a{color:var(--crimson);text-underline-offset:3px}
 img{max-width:100%;height:auto;display:block}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-@media (min-width:720px){.wrap{padding:0 32px}}
+.wrap{max-width:1040px;margin:0 auto;padding-left:16px;padding-right:16px}
+@media (min-width:720px){.wrap{padding-left:32px;padding-right:32px}}
 .eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em}
 h2{font-size:clamp(34px,5vw,48px);margin:10px 0 18px}
@@ -112,9 +112,61 @@ header h1 em{color:var(--crimson)}
 .terms dd{margin:0;color:var(--muted)}
 .quote{border-left:3px solid var(--gold);padding:4px 0 4px 16px;font-family:var(--serif);font-size:22px;line-height:1.3;margin:20px 0}
 
+/* motion */
+.runner{position:relative;height:96px;margin-top:30px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.runner .lane{position:absolute;left:0;right:0;height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 14px,transparent 14px 26px)}
+.runner .lane:nth-child(1){top:32px}.runner .lane:nth-child(2){top:64px}
+.runner .dash{position:absolute;left:12%;top:8px;width:18px;height:18px;border-radius:50%;background:var(--crimson);box-shadow:0 0 0 4px color-mix(in srgb,var(--crimson) 18%,transparent)}
+.runner .ob{position:absolute;left:100%;width:16px;height:16px;border-radius:4px;background:var(--gold)}
+.runner .ob.c{border-radius:50%;width:12px;height:12px;background:var(--crimson);opacity:.55}
+.runner .tag,.runner .score{z-index:2;background:var(--card);padding:3px 6px;border-radius:6px}
+.runner .tag{position:absolute;right:12px;bottom:8px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.runner .score{position:absolute;right:12px;top:10px;font:600 12px/1 var(--mono);color:var(--crimson)}
+.game .shot{position:relative}
+.ball{position:absolute;top:14px;right:18px;width:46px;height:46px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#e9e2cf 0 15deg,#8c8676 15deg 30deg);box-shadow:inset -8px -8px 14px rgba(0,0,0,.45),0 0 18px rgba(233,200,120,.45)}
+.ball::before{content:"";position:absolute;left:50%;top:-14px;width:1px;height:14px;background:#d9ab4f}
+.ball::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.9) 0 3px,transparent 4px)}
+.game,.box,.world article,.loop div{transition:transform .25s ease,box-shadow .25s ease}
+@media (prefers-reduced-motion:no-preference){
+  header h1 em{background:linear-gradient(90deg,var(--crimson) 0%,var(--crimson) 40%,var(--gold) 50%,var(--crimson) 60%,var(--crimson) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 5s ease-in-out infinite}
+  @keyframes shim{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
+  .runner .dash{animation:hop 4.8s ease-in-out infinite}
+  @keyframes hop{0%,18%{top:7px}22%,48%{top:39px}52%,70%{top:71px}74%,86%{top:39px}90%,100%{top:7px}}
+  .runner .ob{animation:scroll 2.4s linear infinite}
+  @keyframes scroll{to{left:-30px}}
+  .ball{background:repeating-conic-gradient(from var(--a),#e9e2cf 0 15deg,#8c8676 15deg 30deg);animation:spin 4s linear infinite}
+  @keyframes spin{to{--a:30deg}}
+  .game:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 18px 34px -20px rgba(0,0,0,.45)}
+  .game.md:hover{transform:translateY(-6px) rotate(.4deg)}
+  .box:hover,.world article:hover,.loop div:hover{transform:translateY(-4px);box-shadow:0 12px 26px -16px rgba(0,0,0,.4)}
+  .chip{transition:transform .2s}
+  .chip:hover{animation:wig .4s ease}
+  @keyframes wig{25%{transform:rotate(-4deg) scale(1.06)}75%{transform:rotate(4deg) scale(1.06)}}
+  .timeline li.big::before{animation:pulse 2.4s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--crimson) 45%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+  .diagram .wave{animation:wave 1.8s ease-in-out infinite}
+  .diagram .wave:nth-child(2){animation-delay:.25s}.diagram .wave:nth-child(3){animation-delay:.5s}
+  @keyframes wave{0%,100%{opacity:.2}40%{opacity:1}}
+  .diagram .march{animation:march 1s linear infinite}
+  @keyframes march{to{stroke-dashoffset:-9}}
+}
+@property --a {syntax:"<angle>";inherits:false;initial-value:0deg}
 footer{padding:40px 0 56px;border-top:1px solid var(--line);font:400 14px/1.7 var(--mono);color:var(--muted)}
 footer a{color:inherit}
 @media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}}
+.world{display:grid;gap:14px;grid-template-columns:1fr;margin-top:18px}
+@media (min-width:760px){.world{grid-template-columns:1fr 1fr}.world article:last-child:nth-child(odd){grid-column:1/-1}}
+.world article{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:8px}
+.world .k{font:500 12px/1.4 var(--mono);color:var(--muted)}
+.world h3{font-size:26px}
+.world p{margin:0;color:var(--muted);font-size:15.5px}
+.world .par{color:var(--ink);border-left:3px solid var(--crimson);padding-left:12px;margin-top:4px}
+.world .src{font:400 12.5px/1.6 var(--mono);margin-top:auto;padding-top:8px}
+/* startups */
+.group{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--crimson);margin:34px 0 0}
+.fund{align-self:flex-start;font:600 12px/1 var(--mono);padding:6px 10px;border-radius:999px;color:var(--crimson);background:color-mix(in srgb,var(--crimson) 13%,transparent)}
+.takeaway{margin:34px 0 0;padding:18px 20px;border-radius:14px;background:var(--paper-2,var(--card));border-left:4px solid var(--crimson);font-family:var(--serif);font-size:23px;line-height:1.3;max-width:820px}
+.fine{font-size:13.5px;color:var(--muted);margin-top:14px;max-width:820px}
 </style>
 </head>
 <body>
@@ -127,8 +179,14 @@ footer a{color:inherit}
     <a class="btn solid" href="./crimson-dash/">Play Crimson Dash</a>
     <a class="btn solid" href="./mic-drop/">Play Mic Drop</a>
     <a class="btn" href="#nfc">The NFC card</a>
+    <a class="btn" href="#startups">Startups in this space</a>
   </div>
   <div class="byline">Isabella Andrade · November 2026 · <a href="https://github.com/ilandrade/tdm155ai-week-11-isabella">source on GitHub</a></div>
+  <div class="runner" aria-hidden="true"><span class="lane"></span><span class="lane"></span>
+    <span class="dash"></span>
+    <span class="ob" style="top:8px;animation-delay:0s"></span><span class="ob c" style="top:42px;animation-delay:.8s"></span><span class="ob" style="top:72px;animation-delay:1.6s"></span><span class="ob c" style="top:10px;animation-delay:2s"></span><span class="ob" style="top:40px;animation-delay:2.9s"></span>
+    <span class="score">Harvard Yard → Boston Common</span><span class="tag">Crimson Dash, running</span>
+  </div>
 </header>
 
 <section class="wrap" id="games">
@@ -145,7 +203,7 @@ footer a{color:inherit}
       </div>
     </article>
     <article class="game md">
-      <div class="shot"><img src="img/v3-mic-drop-ballroom.jpg" width="416" height="900" alt="Mic Drop: a navy and gold ballroom card with a mirror ball and a real-song prompt"></div>
+      <div class="shot"><span class="ball" aria-hidden="true"></span><img src="img/v3-mic-drop-ballroom.jpg" width="416" height="900" alt="Mic Drop: a navy and gold ballroom card with a mirror ball and a real-song prompt"></div>
       <div class="body">
         <div class="tag">Group · 3–12 players · one phone</div>
         <h3>Mic Drop</h3>
@@ -274,14 +332,14 @@ footer a{color:inherit}
     <svg class="diagram" viewBox="0 0 420 360" role="img" aria-label="Diagram: a phone taps the NFC card, which opens a link to my GitHub, where this repo and its games are">
       <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="fillc"/></marker></defs>
       <rect x="20" y="40" width="150" height="94" rx="10" class="fillp stroke" stroke-width="1.5"/>
-      <path d="M128 70a14 14 0 0 1 0 34M136 62a24 24 0 0 1 0 50M144 54a34 34 0 0 1 0 66" fill="none" class="stroke" stroke-width="1.5" stroke-linecap="round"/>
+      <g><path class="wave stroke" d="M128 70a14 14 0 0 1 0 34" fill="none" stroke-width="1.5" stroke-linecap="round"/><path class="wave stroke" d="M136 62a24 24 0 0 1 0 50" fill="none" stroke-width="1.5" stroke-linecap="round"/><path class="wave stroke" d="M144 54a34 34 0 0 1 0 66" fill="none" stroke-width="1.5" stroke-linecap="round"/></g>
       <text x="34" y="66" class="t">NFC card</text>
       <text x="34" y="86" class="tm">one link</text>
       <rect x="280" y="20" width="96" height="160" rx="16" class="fillp stroke" stroke-width="1.5"/>
       <rect x="312" y="30" width="32" height="5" rx="2.5" class="fillc"/>
       <text x="328" y="96" text-anchor="middle" class="t">their</text>
       <text x="328" y="114" text-anchor="middle" class="t">phone</text>
-      <path d="M176 88H272" class="stroke" stroke-width="1.5" stroke-dasharray="4 5" fill="none" marker-end="url(#ar)"/>
+      <path d="M176 88H272" class="stroke march" stroke-width="1.5" stroke-dasharray="4 5" fill="none" marker-end="url(#ar)"/>
       <text x="224" y="78" text-anchor="middle" class="tm">tap</text>
       <path d="M328 186V222" class="stroke" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
       <rect x="238" y="228" width="180" height="44" rx="22" class="fillc"/>
@@ -293,6 +351,85 @@ footer a{color:inherit}
       <text x="95" y="198" text-anchor="middle" class="tm">always current</text>
     </svg>
   </div>
+</section>
+
+<section class="wrap" id="startups">
+  <div class="eyebrow">Who's building this</div>
+  <h2>Startups in games and tap-to-share</h2>
+  <p class="lede">Everything I did this week has a startup behind it. Some turn a description into a game, like I did with Claude Code. Some put AI inside games or help game makers. Two sell the same tap-a-card idea as my NFC card.</p>
+  <p class="group">Making a game from a description</p>
+  <div class="world">
+    <article>
+      <div class="k">Palo Alto · founded 2022</div>
+      <h3>Astrocade</h3>
+      <div class="fund">$56M total · May 2026</div>
+      <p>Anyone describes an idea and AI turns it into a game you can play in minutes. It says it reached over 20 million users within eight months, and it runs weekly game jams. Sequoia led its Series B.</p>
+      <p class="par">The same move as my games: say it in plain words, and the AI builds something playable.</p>
+      <div class="src"><a href="https://www.astrocade.com/blog/astrocade-raises-56m-funding">Astrocade blog</a></div>
+    </article>
+    <article>
+      <div class="k">San Francisco · Y Combinator S19</div>
+      <h3>Rosebud AI</h3>
+      <p>An AI game maker in the browser. You chat, it writes the code and makes the art, and you share the game right away. It says over 2.5 million games have been made with it.</p>
+      <p class="par">The closest to my process: describe the game, AI writes JavaScript, and you share a link.</p>
+      <div class="src"><a href="https://rosebud.ai/company">Company page</a> · <a href="https://hn.svelte.dev/item/38868185">Launch HN</a></div>
+    </article>
+    <article>
+      <div class="k">Finland</div>
+      <h3>Bitmagic</h3>
+      <div class="fund">$4M · Jul 2024</div>
+      <p>It turns text prompts into playable 3D multiplayer games, with Supercell among its investors. It launched as a playtest on Steam.</p>
+      <p class="par">Prompt-to-game in 3D and online. Mic Drop is the simple version of multiplayer: one phone, passed around.</p>
+      <div class="src"><a href="http://www.pocketgamer.biz/finnish-startup-bitmagic-raises-4-million-for-ai-platform-able-to-create-games-from-text-prompts/">PocketGamer.biz</a></div>
+    </article>
+  </div>
+  <p class="group">AI inside games, and tools for game makers</p>
+  <div class="world">
+    <article>
+      <div class="k">Mountain View · founded 2021</div>
+      <h3>Inworld AI</h3>
+      <div class="fund">$50M+ from Lightspeed · Aug 2023</div>
+      <p>It makes AI characters for games. You give a character a personality, goals and memory in plain words. A tool keeps them from talking about things outside the game's world.</p>
+      <p class="par">Here the AI is part of the game, not just the builder. Crimson Dash could have an AI tour guide in Harvard Yard.</p>
+      <div class="src"><a href="https://techcrunch.com/2023/08/02/inworld-a-generative-ai-platform-for-creating-npcs-lands-fresh-investment">TechCrunch</a></div>
+    </article>
+    <article>
+      <div class="k">Founded 2021</div>
+      <h3>Scenario</h3>
+      <div class="fund">$6M seed · Jan 2023</div>
+      <p>Game artists train an AI image model on their own game's style, then make new art in that style from a prompt.</p>
+      <p class="par">It fills the art gap in a quick prototype. Crimson Dash's Boston landmarks could all keep one look.</p>
+      <div class="src"><a href="https://techcrunch.com/2023/01/19/scenario-lands-6m-for-its-ai-platform-that-generates-game-art-assets">TechCrunch</a></div>
+    </article>
+    <article>
+      <div class="k">Launched 2021</div>
+      <h3>Ludo.ai</h3>
+      <p>An AI toolkit for game ideas. You type keywords, mechanics or a description, and it suggests game concepts and art.</p>
+      <p class="par">It starts from mechanics, like my class breakdown of Subway Surfers and Uno.</p>
+      <div class="src"><a href="https://80.lv/articles/ludo-ai-powered-toolkit-helping-developers-create-games">80.lv</a></div>
+    </article>
+  </div>
+  <p class="group">Tap a card, open a link</p>
+  <div class="world">
+    <article>
+      <div class="k">Melbourne · started 2017</div>
+      <h3>Blinq</h3>
+      <div class="fund">$25M Series A · May 2025</div>
+      <p>A digital business card you share by QR code, NFC, email signature or link. It says it has over 2.5 million users.</p>
+      <p class="par">The same idea as my card: one tap or one link opens your profile.</p>
+      <div class="src"><a href="https://techcrunch.com/2025/05/06/blinq-grabs-25m-series-a-for-its-digital-business-card-platform">TechCrunch</a></div>
+    </article>
+    <article>
+      <div class="k">Y Combinator W21</div>
+      <h3>Popl</h3>
+      <div class="fund">700K+ units sold · 2021</div>
+      <p>NFC stickers, keychains and cards. A tap sends the other person's phone to your profile, with no app needed, and a QR code works as a backup.</p>
+      <p class="par">The closest match to my NFC card. It's the same one-tap link, sold as a product.</p>
+      <div class="src"><a href="https://techcrunch.com/2021/04/19/popl-tops-2-7m-in-sales-for-its-technology-that-replaces-business-cards">TechCrunch</a></div>
+    </article>
+  </div>
+  <p class="takeaway">Everything I did this week, describing a game, letting AI build it, and sharing it with a tap, is already a funded product. The part no startup sells is deciding what the game should feel like.</p>
+  <p class="fine">Funding and user numbers come from company posts, investor posts and news stories I checked. Many are the company's own claims. I left out any figure I could only find on aggregator sites.</p>
 </section>
 
 <footer class="wrap">
