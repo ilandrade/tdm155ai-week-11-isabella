@@ -181,6 +181,16 @@ section{border-top:2px dashed var(--line)}
 .takeaway{font-family:var(--sans);font-weight:600;font-size:21px;border-radius:12px}
 .quote{font-family:var(--sans);font-weight:500;font-size:20px}
 .timeline .why{font-family:var(--sans);font-style:normal;font-weight:500;font-size:18px}
+/* card media */
+.world article{overflow:hidden}
+.media{display:block;position:relative;margin:-20px -20px 6px;aspect-ratio:16/9;overflow:hidden;background:var(--paper-2);border-bottom:1px solid var(--line)}
+.media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.world article:hover .media img{transform:scale(1.04)}
+.media .play{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:7px 12px 7px 8px;border-radius:999px;background:rgba(0,0,0,.74);color:#fff;font:600 12.5px/1.2 var(--sans);text-decoration:none}
+.media .play::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:#ff3b30 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3.5 2.5v5l4-2.5z' fill='white'/%3E%3C/svg%3E") center/12px no-repeat}
+.media .play span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.media .cred{position:absolute;right:8px;top:8px;font:500 10.5px/1 var(--mono);padding:4px 6px;border-radius:4px;background:rgba(0,0,0,.6);color:#fff}
+@media (prefers-reduced-motion:reduce){.media img{transition:none}}
 </style>
 </head>
 <body>
@@ -374,6 +384,7 @@ section{border-top:2px dashed var(--line)}
   <p class="group">Making a game from a description</p>
   <div class="world">
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=TSrGyrLvH2g" target="_blank" rel="noopener" aria-label="Watch on YouTube: We Raised $56M To Change the Gaming Industry Forever.."><img src="img/real/w11-astrocade-video.jpg" alt="Video thumbnail: We Raised $56M To Change the Gaming Industry Forever.." loading="lazy"><span class="play"><span>Watch: We Raised $56M To Change the Gaming Industry Forever..</span></span></a>
       <div class="k">Palo Alto · founded 2022</div>
       <h3>Astrocade</h3>
       <div class="fund">$56M total · May 2026</div>
@@ -382,6 +393,7 @@ section{border-top:2px dashed var(--line)}
       <div class="src"><a href="https://www.astrocade.com/blog/astrocade-raises-56m-funding">Astrocade blog</a></div>
     </article>
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=Y-iU9ttwzeM" target="_blank" rel="noopener" aria-label="Watch on YouTube: Your First Steps with Rosebud AI (Beginners Guide)"><img src="img/real/w11-rosebud-ai-video.jpg" alt="Video thumbnail: Your First Steps with Rosebud AI (Beginners Guide)" loading="lazy"><span class="play"><span>Watch: Your First Steps with Rosebud AI (Beginners Guide)</span></span></a>
       <div class="k">San Francisco · Y Combinator S19</div>
       <h3>Rosebud AI</h3>
       <p>An AI game maker in the browser. You chat, it writes the code and makes the art, and you share the game right away. It says over 2.5 million games have been made with it.</p>
@@ -389,6 +401,7 @@ section{border-top:2px dashed var(--line)}
       <div class="src"><a href="https://rosebud.ai/company">Company page</a> · <a href="https://hn.svelte.dev/item/38868185">Launch HN</a></div>
     </article>
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=80oKkR-B_zk" target="_blank" rel="noopener" aria-label="Watch on YouTube: Bitmagic trailer 2026 - Create games with AI"><img src="img/real/w11-bitmagic-video.jpg" alt="Video thumbnail: Bitmagic trailer 2026 - Create games with AI" loading="lazy"><span class="play"><span>Watch: Bitmagic trailer 2026 - Create games with AI</span></span></a>
       <div class="k">Finland</div>
       <h3>Bitmagic</h3>
       <div class="fund">$4M · Jul 2024</div>
@@ -400,6 +413,7 @@ section{border-top:2px dashed var(--line)}
   <p class="group">AI inside games, and tools for game makers</p>
   <div class="world">
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=AAVtHYVgaCc" target="_blank" rel="noopener" aria-label="Watch on YouTube: Inworld AI - For Creators Everywhere"><img src="img/real/w11-inworld-ai-video.jpg" alt="Video thumbnail: Inworld AI - For Creators Everywhere" loading="lazy"><span class="play"><span>Watch: Inworld AI - For Creators Everywhere</span></span></a>
       <div class="k">Mountain View · founded 2021</div>
       <h3>Inworld AI</h3>
       <div class="fund">$50M+ from Lightspeed · Aug 2023</div>
@@ -408,6 +422,7 @@ section{border-top:2px dashed var(--line)}
       <div class="src"><a href="https://techcrunch.com/2023/08/02/inworld-a-generative-ai-platform-for-creating-npcs-lands-fresh-investment">TechCrunch</a></div>
     </article>
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=vbnZexhvG8Y" target="_blank" rel="noopener" aria-label="Watch on YouTube: Get Started With Scenario"><img src="img/real/w11-scenario-video.jpg" alt="Video thumbnail: Get Started With Scenario" loading="lazy"><span class="play"><span>Watch: Get Started With Scenario</span></span></a>
       <div class="k">Founded 2021</div>
       <h3>Scenario</h3>
       <div class="fund">$6M seed · Jan 2023</div>
@@ -416,6 +431,7 @@ section{border-top:2px dashed var(--line)}
       <div class="src"><a href="https://techcrunch.com/2023/01/19/scenario-lands-6m-for-its-ai-platform-that-generates-game-art-assets">TechCrunch</a></div>
     </article>
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=xfUcvj4Wg1o" target="_blank" rel="noopener" aria-label="Watch on YouTube: How to Brainstorm a Video Game Idea with AI: Ludo Game Ideator Walkthrough"><img src="img/real/w11-ludo-ai-video.jpg" alt="Video thumbnail: How to Brainstorm a Video Game Idea with AI: Ludo Game Ideator Walkthrough" loading="lazy"><span class="play"><span>Watch: How to Brainstorm a Video Game Idea with AI: Ludo Game Ideator Walkthrough</span></span></a>
       <div class="k">Launched 2021</div>
       <h3>Ludo.ai</h3>
       <p>An AI toolkit for game ideas. You type keywords, mechanics or a description, and it suggests game concepts and art.</p>
@@ -426,6 +442,7 @@ section{border-top:2px dashed var(--line)}
   <p class="group">Tap a card, open a link</p>
   <div class="world">
     <article>
+      <a class="media vid" href="https://www.youtube.com/watch?v=BwlL2gHS2hs" target="_blank" rel="noopener" aria-label="Watch on YouTube: Digital business cards explained: What they are &amp; how they work"><img src="img/real/w11-blinq-video.jpg" alt="Video thumbnail: Digital business cards explained: What they are &amp; how they work" loading="lazy"><span class="play"><span>Watch: Digital business cards explained: What they are &amp; how they work</span></span></a>
       <div class="k">Melbourne · started 2017</div>
       <h3>Blinq</h3>
       <div class="fund">$25M Series A · May 2025</div>
@@ -434,6 +451,7 @@ section{border-top:2px dashed var(--line)}
       <div class="src"><a href="https://techcrunch.com/2025/05/06/blinq-grabs-25m-series-a-for-its-digital-business-card-platform">TechCrunch</a></div>
     </article>
     <article>
+      <figure class="media"><img src="img/real/w11-popl.jpg" alt="Popl: image from the linked source" loading="lazy"></figure>
       <div class="k">Y Combinator W21</div>
       <h3>Popl</h3>
       <div class="fund">700K+ units sold · 2021</div>
